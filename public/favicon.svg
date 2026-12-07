@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Outer dark amethyst shield field -->
+  <polygon points="32,4 56,14 54,40 32,60 10,40 8,14" fill="#181226"/>
+  <!-- Amethyst shield valley fill -->
+  <polygon points="32,8 52,16.5 50.2,38.5 32,55.5 13.8,38.5 12,16.5" fill="#6544B0"/>
+  <!-- Dark upper night sky above valley -->
+  <polygon points="12,16.5 32,8 52,16.5 50.8,34 42,27 32,32 22,27 13.2,34" fill="#181226"/>
+  <!-- Forged gold center spire and tower -->
+  <polygon points="24,42 24,28 21,28 21,22 25,22 25,25 28,25 28,19 32,11 36,19 36,25 39,25 39,22 43,22 43,28 40,28 40,42" fill="#D4A338"/>
+  <!-- Center arch opening -->
+  <polygon points="30,42 30,30 32,27 34,30 34,42" fill="#181226"/>
+  <!-- Bottom keystone diamond -->
+  <polygon points="32,44.5 37.5,50 32,55.5 26.5,50" fill="#181226"/>
+  <polygon points="32,47 35,50 32,53 29,50" fill="#D4A338"/>
+  <!-- Outer dark rim & crisp forged gold shield border -->
+  <polygon points="32,4 56,14 54,40 32,60 10,40 8,14" stroke="#181226" stroke-width="3" stroke-linejoin="miter"/>
+  <polygon points="32,6.5 53.5,15.5 51.8,39.2 32,57.5 12.2,39.2 10.5,15.5" stroke="#D4A338" stroke-width="2.5" stroke-linejoin="miter"/>
+</svg>
