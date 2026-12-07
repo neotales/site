@@ -1,0 +1,143 @@
+---
+import DocViewerLayout, { type SidebarSection } from '@components/DocViewerLayout.astro';
+import { libraries } from '@data/libraries';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs', (entry) => entry.data.entityKind === 'library');
+  return docs.map((doc) => ({
+    params: { slug: doc.slug },
+    props: { doc },
+  }));
+}
+
+interface Props {
+  doc: CollectionEntry<'docs'>;
+}
+
+const { doc } = Astro.props;
+const { Content } = await doc.render();
+
+const currentLibDocs = (
+  await getCollection(
+    'docs',
+    (entry) => entry.data.entityKind === 'library' && entry.data.librarySlug === doc.data.librarySlug
+  )
+).sort((a, b) => a.data.pageOrder - b.data.pageOrder || a.data.title.localeCompare(b.data.title));
+
+const overviewDocs = currentLibDocs.filter((d) => d.data.docKind === 'overview');
+const guideDocs = currentLibDocs.filter((d) => d.data.docKind === 'guide');
+const packageDocs = currentLibDocs.filter((d) => d.data.docKind === 'package');
+
+const sidebarSections: SidebarSection[] = [
+  ...(overviewDocs.length > 0
+    ? [
+        {
+          title: 'Overview',
+          links: overviewDocs.map((item) => ({
+            href: `/libraries/${item.slug}`,
+            label: 'Overview (README)',
+            active: item.slug === doc.slug,
+          })),
+        },
+      ]
+    : []),
+  ...(guideDocs.length > 0
+    ? [
+        {
+          title: 'Guides (./docs)',
+          links: guideDocs.map((item) => ({
+            href: `/libraries/${item.slug}`,
+            label: item.data.title,
+            active: item.slug === doc.slug,
+          })),
+          scrollable: guideDocs.length > 8,
+        },
+      ]
+    : []),
+  ...(packageDocs.length > 0
+    ? [
+        {
+          title: doc.data.language === 'Rust' ? 'Crates' : 'Packages',
+          links: packageDocs.map((item) => ({
+            href: `/libraries/${item.slug}`,
+            label: item.data.packageName ?? item.data.title,
+            active: item.slug === doc.slug,
+          })),
+          scrollable: packageDocs.length > 8,
+        },
+      ]
+    : []),
+];
+---
+
+<DocViewerLayout
+  doc={doc}
+  breadcrumbRootLabel="Libraries"
+  breadcrumbRootHref="/libraries"
+  backLinkLabel="Back to libraries & packages"
+  backLinkHref="/libraries"
+  sidebarTitle={doc.data.library}
+  sidebarSections={sidebarSections}
+>
+  <Fragment slot="sidebar-extra">
+    <div class="border-t border-border pt-4">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          All libraries ({libraries.length})
+        </span>
+        <a href="/libraries" class="font-mono text-[11px] text-moss-link hover:underline">
+          Index
+        </a>
+      </div>
+      <nav aria-label="All Neotales libraries" class="mt-2 flex max-h-56 flex-col gap-1 overflow-y-auto pr-1">
+        {libraries.map((lib) => {
+          const isCurrent = lib.slug === doc.data.librarySlug;
+          return (
+            <a
+              href={lib.docsPath}
+              class={`flex items-center justify-between rounded px-2 py-1 text-xs transition-colors ${
+                isCurrent
+                  ? 'bg-secondary font-medium text-foreground border border-border'
+                  : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
+              }`}
+            >
+              <span class="truncate">{lib.slug}</span>
+              <span class="font-mono text-[10px]">{lib.language === 'Rust' ? 'Rust' : 'JS/TS'}</span>
+            </a>
+          );
+        })}
+      </nav>
+      <div class="mt-3">
+        <a href="/libraries" class="font-mono text-xs text-moss-link hover:underline">
+          Back to libraries &amp; packages
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-border pt-4">
+      <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        Products
+      </div>
+      <ul class="mt-2 space-y-1.5 font-mono text-xs text-muted-foreground">
+        <li>
+          <a
+            href="https://vaeljs.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-vaeljs-jade-deep dark:text-vaeljs-jade hover:underline"
+          >
+            VaelJS (vaeljs.com)
+          </a>
+        </li>
+        <li>
+          <a href="/products/neo-keepass" class="hover:text-foreground hover:underline">
+            neo-keepass (nkp)
+          </a>
+        </li>
+      </ul>
+    </div>
+  </Fragment>
+
+  <Content />
+</DocViewerLayout>

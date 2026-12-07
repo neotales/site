@@ -1,0 +1,416 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import RpgSceneBanner from '@components/RpgSceneBanner.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import {
+  libraries,
+  allPublishedCrates,
+  allPublishedJsPackages,
+} from '@data/libraries';
+
+const allDocs = await getCollection('docs');
+const libraryDocs = allDocs.filter((d) => d.data.entityKind === 'library');
+const docsByLibrary = new Map<string, CollectionEntry<'docs'>[]>();
+for (const doc of libraryDocs) {
+  const list = docsByLibrary.get(doc.data.librarySlug) ?? [];
+  list.push(doc);
+  docsByLibrary.set(doc.data.librarySlug, list);
+}
+for (const list of docsByLibrary.values()) {
+  list.sort((a, b) => a.data.pageOrder - b.data.pageOrder || a.data.title.localeCompare(b.data.title));
+}
+---
+
+<BaseLayout
+  title="Libraries & Documentation | crates.io, JSR & npm"
+  description="Browse all 14 published Neotales library repositories (13 Rust repos with 49 crates, plus js-lib with 19 JSR and npm packages), hosted repo docs, and all 15 VaelJS crates on crates.io."
+>
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    <RpgSceneBanner
+      compact
+      sprites={[
+        { src: '/brand/sprites/golem.png', size: 'md' },
+        { src: '/brand/sprites/alchemist.png', size: 'md' },
+        { src: '/brand/sprites/artificer.png', size: 'md' },
+        { src: '/brand/sprites/prop-anvil.png', size: 'prop' },
+        { src: '/brand/sprites/prop-scroll.png', size: 'prop' },
+      ]}
+    />
+
+    <div class="rpg-plaque border-b border-border pb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+      <div>
+        <h1 class="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          Libraries &amp; documentation
+        </h1>
+        <p class="mt-3 max-w-3xl text-base text-muted-foreground">
+          {libraries.length} repositories, {allPublishedCrates.length} crates on <code>crates.io</code> (49 in <code>rs-*</code> repositories and 15 in VaelJS), {allPublishedJsPackages.length} packages on <code>JSR</code> and <code>npm</code>, and {libraryDocs.length} hosted doc pages synced from repo <code>README.md</code> and <code>./docs/</code> files.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+        <a
+          href="#packages"
+          class="rounded-md bg-primary px-4 py-2.5 font-medium text-primary-foreground hover:opacity-90"
+        >
+          Jump to package index
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive Filter Bar -->
+    <div class="rpg-panel flex flex-col gap-4 rounded-lg border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by ecosystem">
+        <button
+          type="button"
+          data-eco-btn="all"
+          aria-pressed="true"
+          class="rounded-md border border-primary bg-primary px-3 py-1.5 font-mono text-xs font-medium text-primary-foreground hover:opacity-90"
+        >
+          All ({libraries.length})
+        </button>
+        <button
+          type="button"
+          data-eco-btn="crates.io"
+          aria-pressed="false"
+          class="rounded-md border border-border bg-secondary px-3 py-1.5 font-mono text-xs text-foreground hover:bg-background"
+        >
+          Rust crates.io (13)
+        </button>
+        <button
+          type="button"
+          data-eco-btn="JSR & npm"
+          aria-pressed="false"
+          class="rounded-md border border-border bg-secondary px-3 py-1.5 font-mono text-xs text-foreground hover:bg-background"
+        >
+          JS JSR &amp; npm (1)
+        </button>
+      </div>
+
+      <div class="w-full sm:w-80">
+        <label for="library-filter-input" class="sr-only">
+          Filter libraries, crates, and packages
+        </label>
+        <input
+          id="library-filter-input"
+          type="search"
+          placeholder="Filter repos, crates, or @neotales/*..."
+          class="w-full rounded-md border border-input bg-background px-3 py-2 font-mono text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+      </div>
+    </div>
+
+    <!-- Repository Cards -->
+    <div class="space-y-6" id="library-repo-list">
+      {libraries.map((lib) => {
+        const repoDocs = docsByLibrary.get(lib.slug) ?? [];
+        const guides = repoDocs.filter((d) => d.data.docKind === 'guide');
+        const pkgDocs = repoDocs.filter((d) => d.data.docKind === 'package');
+        const extraDocs = [...guides, ...pkgDocs];
+        const visibleDocs = extraDocs.slice(0, 6);
+        const remainingDocs = extraDocs.length - visibleDocs.length;
+        const searchBlob = `${lib.name} ${lib.language} ${lib.registry} ${lib.tagline} ${lib.packages.map((p) => p.name).join(' ')} ${repoDocs.map((d) => d.data.title).join(' ')}`.toLowerCase();
+        return (
+          <section
+            id={lib.slug}
+            data-lib-card
+            data-ecosystem={lib.registry}
+            data-search={searchBlob}
+            class="rpg-panel rounded-lg border border-border bg-card p-6 sm:p-8"
+          >
+            <div class="flex flex-col justify-between gap-4 border-b border-border pb-4 lg:flex-row lg:items-center">
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="rounded border border-border bg-secondary px-2.5 py-0.5 font-mono text-xs text-moss-link">
+                    {lib.language}
+                  </span>
+                  <h2 class="font-display text-2xl font-semibold text-foreground">
+                    <a href={lib.docsPath} class="hover:text-moss-link">{lib.name}</a>
+                  </h2>
+                  <span class="rounded border border-border px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
+                    {lib.packageCountLabel}
+                  </span>
+                  <span class="font-mono text-xs text-muted-foreground">Updated {lib.updatedDate}</span>
+                </div>
+                <p class="mt-2 text-sm text-foreground">{lib.tagline}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                <a
+                  href={lib.docsPath}
+                  class="rounded-md bg-primary px-3.5 py-2 font-medium text-primary-foreground hover:opacity-90"
+                >
+                  {repoDocs.length > 1 ? `Docs (${repoDocs.length} pages)` : 'Read docs'}
+                </a>
+                <a
+                  href={lib.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-md border border-border bg-secondary px-3.5 py-2 text-foreground hover:bg-background"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+
+            <p class="mt-4 text-sm leading-relaxed text-muted-foreground">{lib.description}</p>
+
+            <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+              <div class="rpg-subpanel rounded border border-border bg-secondary p-3 lg:col-span-7">
+                <div class="font-mono text-[11px] text-muted-foreground">Install ({lib.registry})</div>
+                <pre class="mt-1 overflow-x-auto font-mono text-xs text-foreground"><code>{lib.installCommand}</code></pre>
+              </div>
+              <div class="rpg-subpanel rounded border border-border bg-secondary p-3 lg:col-span-5">
+                <div class="font-mono text-[11px] text-muted-foreground">Targets</div>
+                <div class="mt-1.5 flex flex-wrap gap-1.5">
+                  {lib.runtimeTargets.map((rt) => (
+                    <span class="rounded border border-border bg-card px-2 py-0.5 font-mono text-[11px] text-foreground">
+                      {rt}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <!-- Clickable Hosted Docs (when guides or package READMEs exist) -->
+            {visibleDocs.length > 0 && (
+              <div class="mt-5">
+                <div class="font-mono text-[11px] text-muted-foreground">
+                  Hosted docs ({repoDocs.length} {repoDocs.length === 1 ? 'page' : 'pages'})
+                </div>
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                  {visibleDocs.map((doc) => (
+                    <a
+                      href={`/libraries/${doc.slug}`}
+                      class="inline-flex items-center gap-1.5 rounded border border-border bg-secondary px-2.5 py-1 font-mono text-xs text-moss-link hover:border-primary hover:underline"
+                    >
+                      <span>{doc.data.docKind === 'package' ? (doc.data.packageName ?? doc.data.title) : doc.data.title}</span>
+                      <span class="text-[10px] text-muted-foreground">
+                        {doc.data.docKind === 'guide' ? 'guide' : doc.data.language === 'Rust' ? 'crate' : 'pkg'}
+                      </span>
+                    </a>
+                  ))}
+                  {remainingDocs > 0 && (
+                    <a
+                      href={lib.docsPath}
+                      class="rounded border border-border bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground hover:border-primary hover:text-foreground"
+                    >
+                      +{remainingDocs} more
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <!-- Clickable Published Packages -->
+            <div class="mt-5">
+              <div class="font-mono text-[11px] text-muted-foreground">Published packages</div>
+              <div class="mt-2 flex flex-wrap gap-2">
+                {lib.packages.map((pkg) =>
+                  pkg.registry === 'crates.io' ? (
+                    <a
+                      href={pkg.cratesIoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 rounded border border-border bg-secondary px-2.5 py-1 font-mono text-xs text-foreground hover:border-primary"
+                    >
+                      <span>{pkg.name}</span>
+                      <span class="text-[11px] text-brass-ink">{pkg.version}</span>
+                    </a>
+                  ) : (
+                    <span class="inline-flex items-center gap-1.5 rounded border border-border bg-secondary px-2.5 py-1 font-mono text-xs text-foreground">
+                      <span>{pkg.name}</span>
+                      <span class="text-[11px] text-muted-foreground">{pkg.version}</span>
+                      <a
+                        href={pkg.jsrUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-[11px] text-moss-link hover:underline"
+                      >
+                        JSR
+                      </a>
+                      <span class="text-muted-foreground">/</span>
+                      <a
+                        href={pkg.npmUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-[11px] text-brass-ink hover:underline"
+                      >
+                        npm
+                      </a>
+                    </span>
+                  )
+                )}
+              </div>
+            </div>
+          </section>
+        );
+      })}
+    </div>
+
+    <!-- Complete Published Packages Index -->
+    <section id="packages" class="space-y-8 border-t border-border pt-10">
+      <div class="rpg-plaque">
+        <h2 class="font-display text-3xl font-semibold text-foreground">
+          Complete published packages index
+        </h2>
+        <p class="mt-1 text-sm text-muted-foreground">
+          Direct links to all {allPublishedCrates.length} crates on <code>crates.io</code> and all {allPublishedJsPackages.length} packages on <code>jsr.io</code> and <code>npmjs.com</code>.
+        </p>
+      </div>
+
+      <!-- Rust crates.io table (64 crates) -->
+      <div class="rpg-panel rounded-lg border border-border bg-card overflow-hidden">
+        <div class="rpg-plaque flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary px-5 py-3">
+          <div class="flex items-center gap-2.5">
+            <span class="rpg-only rpg-tile h-12 w-10 shrink-0 items-center justify-center p-0.5" aria-hidden="true">
+              <img src="/brand/sprites/golem.png" alt="" width="240" height="288" class="rpg-sprite h-11 w-9 object-contain" />
+            </span>
+            <h3 class="font-display text-lg font-semibold text-foreground">
+              crates.io ({allPublishedCrates.length} published crates)
+            </h3>
+          </div>
+          <span class="font-mono text-xs text-muted-foreground">49 neotales-* + 15 vaeljs*</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left font-mono text-xs">
+            <thead class="border-b border-border bg-secondary/50 text-muted-foreground">
+              <tr>
+                <th class="px-5 py-2.5 font-medium">Crate</th>
+                <th class="px-5 py-2.5 font-medium">Version</th>
+                <th class="px-5 py-2.5 font-medium">Notes</th>
+                <th class="px-5 py-2.5 font-medium text-right">Registry</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              {allPublishedCrates.map((crate) => (
+                <tr
+                  data-pkg-row
+                  data-ecosystem="crates.io"
+                  data-search={`${crate.name} ${crate.version} ${crate.summary ?? ''} crates.io`.toLowerCase()}
+                  class="hover:bg-secondary/40"
+                >
+                  <td class="px-5 py-2 font-medium text-foreground">{crate.name}</td>
+                  <td class="px-5 py-2 text-brass-ink">{crate.version}</td>
+                  <td class="px-5 py-2 font-sans text-xs text-muted-foreground">{crate.summary}</td>
+                  <td class="px-5 py-2 text-right">
+                    <a
+                      href={crate.cratesIoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-moss-link hover:underline"
+                    >
+                      crates.io
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- JSR & npm table (19 packages) -->
+      <div class="rpg-panel rounded-lg border border-border bg-card overflow-hidden">
+        <div class="rpg-plaque flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary px-5 py-3">
+          <div class="flex items-center gap-2.5">
+            <span class="rpg-only rpg-tile h-12 w-10 shrink-0 items-center justify-center p-0.5" aria-hidden="true">
+              <img src="/brand/sprites/alchemist.png" alt="" width="240" height="288" class="rpg-sprite h-11 w-9 object-contain" />
+            </span>
+            <h3 class="font-display text-lg font-semibold text-foreground">
+              JSR &amp; npm ({allPublishedJsPackages.length} published @neotales/* packages)
+            </h3>
+          </div>
+          <span class="font-mono text-xs text-muted-foreground">14 std + 5 os</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left font-mono text-xs">
+            <thead class="border-b border-border bg-secondary/50 text-muted-foreground">
+              <tr>
+                <th class="px-5 py-2.5 font-medium">Package</th>
+                <th class="px-5 py-2.5 font-medium">Version</th>
+                <th class="px-5 py-2.5 font-medium">Purpose</th>
+                <th class="px-5 py-2.5 font-medium text-right">Registries</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              {allPublishedJsPackages.map((pkg) => (
+                <tr
+                  data-pkg-row
+                  data-ecosystem="JSR & npm"
+                  data-search={`${pkg.name} ${pkg.version} ${pkg.summary ?? ''} jsr npm`.toLowerCase()}
+                  class="hover:bg-secondary/40"
+                >
+                  <td class="px-5 py-2 font-medium text-foreground">{pkg.name}</td>
+                  <td class="px-5 py-2 text-brass-ink">{pkg.version}</td>
+                  <td class="px-5 py-2 font-sans text-xs text-muted-foreground">{pkg.summary}</td>
+                  <td class="px-5 py-2 text-right space-x-3">
+                    <a
+                      href={pkg.jsrUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-moss-link hover:underline"
+                    >
+                      jsr.io
+                    </a>
+                    <a
+                      href={pkg.npmUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-brass-ink hover:underline"
+                    >
+                      npmjs.com
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll('[data-eco-btn]'));
+      const input = document.getElementById('library-filter-input');
+      const cards = Array.from(document.querySelectorAll('[data-lib-card]'));
+      const rows = Array.from(document.querySelectorAll('[data-pkg-row]'));
+      let activeEco = 'all';
+
+      function applyFilter() {
+        const q = (input && input.value ? input.value : '').trim().toLowerCase();
+        for (const el of [...cards, ...rows]) {
+          const eco = el.getAttribute('data-ecosystem') || '';
+          const text = el.getAttribute('data-search') || '';
+          const ecoMatch = activeEco === 'all' || eco === activeEco;
+          const qMatch = !q || text.includes(q);
+          el.style.display = ecoMatch && qMatch ? '' : 'none';
+        }
+      }
+
+      for (const btn of buttons) {
+        btn.addEventListener('click', () => {
+          activeEco = btn.getAttribute('data-eco-btn') || 'all';
+          for (const b of buttons) {
+            const selected = b === btn;
+            b.setAttribute('aria-pressed', String(selected));
+            b.classList.toggle('bg-primary', selected);
+            b.classList.toggle('text-primary-foreground', selected);
+            b.classList.toggle('border-primary', selected);
+            b.classList.toggle('font-medium', selected);
+            b.classList.toggle('hover:opacity-90', selected);
+            b.classList.toggle('bg-secondary', !selected);
+            b.classList.toggle('text-foreground', !selected);
+            b.classList.toggle('border-border', !selected);
+            b.classList.toggle('hover:bg-background', !selected);
+          }
+          applyFilter();
+        });
+      }
+
+      if (input) {
+        input.addEventListener('input', applyFilter);
+      }
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+import DocViewerLayout, { type SidebarSection } from '@components/DocViewerLayout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs', (entry) => entry.data.entityKind === 'product');
+  return docs.map((doc) => ({
+    params: { slug: doc.slug },
+    props: { doc },
+  }));
+}
+
+interface Props {
+  doc: CollectionEntry<'docs'>;
+}
+
+const { doc } = Astro.props;
+const { Content } = await doc.render();
+
+const productDocs = (
+  await getCollection(
+    'docs',
+    (entry) => entry.data.entityKind === 'product' && entry.data.librarySlug === doc.data.librarySlug
+  )
+).sort((a, b) => a.data.pageOrder - b.data.pageOrder || a.data.title.localeCompare(b.data.title));
+
+const overviewDocs = productDocs.filter((d) => d.data.docKind === 'overview');
+const howToDocs = productDocs.filter((d) => d.data.sourcePath.startsWith('docs/how-to/'));
+const referenceDocs = productDocs.filter((d) => d.data.sourcePath.startsWith('docs/reference/'));
+const guideDocs = productDocs.filter(
+  (d) =>
+    d.data.docKind !== 'overview' &&
+    !d.data.sourcePath.startsWith('docs/how-to/') &&
+    !d.data.sourcePath.startsWith('docs/reference/')
+);
+
+function toSidebarLinks(entries: CollectionEntry<'docs'>[], fallbackLabel?: string) {
+  return entries.map((item) => ({
+    href: `/products/${item.slug}`,
+    label: item.data.docKind === 'overview' && fallbackLabel ? fallbackLabel : item.data.title,
+    active: item.slug === doc.slug,
+  }));
+}
+
+const sidebarSections: SidebarSection[] = [
+  ...(overviewDocs.length > 0
+    ? [{ title: 'Overview', links: toSidebarLinks(overviewDocs, 'Overview (README)') }]
+    : []),
+  ...(guideDocs.length > 0 ? [{ title: 'Guides', links: toSidebarLinks(guideDocs) }] : []),
+  ...(howToDocs.length > 0 ? [{ title: 'How-To', links: toSidebarLinks(howToDocs) }] : []),
+  ...(referenceDocs.length > 0 ? [{ title: 'Reference', links: toSidebarLinks(referenceDocs) }] : []),
+];
+---
+
+<DocViewerLayout
+  doc={doc}
+  breadcrumbRootLabel="Products"
+  breadcrumbRootHref="/products"
+  backLinkLabel="All Products"
+  backLinkHref="/products"
+  sidebarTitle={doc.data.library}
+  sidebarSections={sidebarSections}
+>
+  <Fragment slot="sidebar-extra">
+    <div class="border-t border-border pt-4 space-y-2">
+      <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        Navigation
+      </div>
+      <ul class="space-y-1.5 font-mono text-xs text-muted-foreground">
+        <li>
+          <a href="/products" class="text-moss-link hover:underline">
+            All Products
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://vaeljs.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-vaeljs-jade-deep dark:text-vaeljs-jade hover:underline"
+          >
+            VaelJS (vaeljs.com)
+          </a>
+        </li>
+        <li>
+          <a href="/libraries" class="hover:text-foreground hover:underline">
+            Libraries &amp; Docs
+          </a>
+        </li>
+      </ul>
+    </div>
+  </Fragment>
+
+  <Content />
+</DocViewerLayout>

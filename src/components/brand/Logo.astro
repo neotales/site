@@ -1,0 +1,62 @@
+---
+import { cn } from '@lib/utils';
+
+interface Props {
+  showSubtitle?: boolean;
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { showSubtitle = false, size = 'md', class: className = '' } = Astro.props;
+
+const sizeConfig = {
+  sm: {
+    box: 'h-9 w-9',
+    wordmark: 'h-4',
+    subtitle: 'text-[10px]',
+    gap: 'gap-2.5',
+  },
+  md: {
+    box: 'h-10 w-10',
+    wordmark: 'h-5',
+    subtitle: 'text-[10px]',
+    gap: 'gap-3',
+  },
+  lg: {
+    box: 'h-12 w-12',
+    wordmark: 'h-6',
+    subtitle: 'text-xs',
+    gap: 'gap-3.5',
+  },
+}[size];
+---
+
+<span class={cn('inline-flex items-center select-none', sizeConfig.gap, className)}>
+  <span
+    class={cn(
+      'inline-flex shrink-0 items-center justify-center rounded border border-border bg-card p-1',
+      sizeConfig.box
+    )}
+    aria-hidden="true"
+  >
+    <img
+      src="/brand/neotales-mark-original-transparent.png"
+      data-theme-crest="sm"
+      alt="Neotales emblem"
+      width="64"
+      height="64"
+      class="h-full w-full object-contain"
+    />
+  </span>
+
+  <span class="flex flex-col leading-none">
+    <span class="font-display text-lg font-semibold tracking-tight text-foreground">
+      <span class="text-moss-link">neo</span><span>tales</span>
+    </span>
+    {showSubtitle && (
+      <span class={cn('mt-0.5 font-mono text-muted-foreground', sizeConfig.subtitle)}>
+        systems &amp; libraries
+      </span>
+    )}
+  </span>
+</span>

@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { formatDate } from '@lib/utils';
+
+export async function getStaticPaths() {
+  const updates = await getCollection('updates');
+  return updates.map((update) => ({
+    params: { slug: update.slug },
+    props: { update },
+  }));
+}
+
+interface Props {
+  update: CollectionEntry<'updates'>;
+}
+
+const { update } = Astro.props;
+const { Content } = await update.render();
+---
+
+<BaseLayout
+  title={update.data.title}
+  description={update.data.description}
+  type="article"
+  pubDate={update.data.pubDate}
+>
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <a href="/updates" class="rpg-plaque font-mono text-xs text-moss-link hover:underline">
+      Back to shipped updates
+    </a>
+
+    <article class="rpg-panel mt-4 rounded-lg border border-border bg-card p-6 sm:p-10" data-pagefind-body>
+      <div class="border-b border-border pb-6">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <time datetime={update.data.pubDate.toISOString()} class="font-medium text-foreground">
+              {formatDate(update.data.pubDate)}
+            </time>
+            <span class="rounded border border-border bg-secondary px-2 py-0.5 text-moss-link">
+              {update.data.category}
+            </span>
+            <span class="rounded border border-border px-2 py-0.5 text-foreground">
+              {update.data.target}
+            </span>
+            {update.data.version && (
+              <span class="text-brass-ink">{update.data.version}</span>
+            )}
+          </div>
+          <div class="rpg-only items-center gap-1.5 shrink-0" aria-hidden="true">
+            <span class="rpg-tile flex h-12 w-10 items-center justify-center p-0.5">
+              <img src="/brand/sprites/bard.png" alt="" width="240" height="288" class="rpg-sprite h-11 w-9 object-contain" />
+            </span>
+            <span class="rpg-tile flex h-12 w-10 items-center justify-center p-1">
+              <img src="/brand/sprites/prop-scroll.png" alt="" width="128" height="128" class="rpg-sprite h-8 w-8 object-contain" />
+            </span>
+          </div>
+        </div>
+
+        <h1 class="mt-3 font-display text-3xl font-semibold text-foreground sm:text-4xl">
+          {update.data.title}
+        </h1>
+        <p class="mt-2 text-sm text-muted-foreground">{update.data.description}</p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-3 font-mono text-xs">
+          <a
+            href={update.data.changeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground hover:opacity-90"
+          >
+            Inspect {update.data.changeUrl.replace('https://', '')}
+          </a>
+          {update.data.docsUrl && (
+            <a
+              href={update.data.docsUrl}
+              class="rounded-md border border-border bg-secondary px-4 py-2 text-foreground hover:bg-background"
+            >
+              Open docs
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div class="prose prose-stone dark:prose-invert mt-8 max-w-none prose-headings:font-display prose-headings:font-semibold prose-a:text-moss-link prose-code:text-foreground prose-pre:bg-secondary prose-pre:border prose-pre:border-border">
+        <Content />
+      </div>
+    </article>
+  </div>
+</BaseLayout>

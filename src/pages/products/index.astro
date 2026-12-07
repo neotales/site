@@ -1,0 +1,339 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { products } from '@data/products';
+import RpgSceneBanner from '@components/RpgSceneBanner.astro';
+import { getCollection } from 'astro:content';
+
+const vaeljs = products.find((p) => p.slug === 'vaeljs')!;
+const neoKeepass = products.find((p) => p.slug === 'neo-keepass')!;
+
+const nkpDocs = (
+  await getCollection(
+    'docs',
+    (entry) => entry.data.entityKind === 'product' && entry.data.librarySlug === 'neo-keepass'
+  )
+).sort((a, b) => a.data.pageOrder - b.data.pageOrder);
+
+const nkpQuickLinks = [
+  { slug: 'neo-keepass', label: 'Overview' },
+  { slug: 'neo-keepass/docs/getting-started', label: 'Getting Started' },
+  { slug: 'neo-keepass/docs/commands', label: 'Commands' },
+  { slug: 'neo-keepass/docs/secret-lifecycle', label: 'Secret Lifecycle' },
+]
+  .map((item) => {
+    const found = nkpDocs.find((d) => d.slug === item.slug);
+    return found ? { href: `/products/${found.slug}`, label: item.label } : null;
+  })
+  .filter((item): item is { href: string; label: string } => item !== null);
+
+const nkpHowToDocs = nkpDocs.filter((d) => d.data.sourcePath.startsWith('docs/how-to/'));
+const nkpRefDocs = nkpDocs.filter((d) => d.data.sourcePath.startsWith('docs/reference/'));
+---
+
+<BaseLayout
+  title="Products | VaelJS & neo-keepass"
+  description="Shipped Neotales products: VaelJS (vjs and vjs-lite JavaScript/TypeScript runtime) and neo-keepass (nkp KeePass KDBX CLI and TUI)."
+>
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    <RpgSceneBanner
+      compact
+      sprites={[
+        { src: '/brand/sprites/paladin.png', size: 'md' },
+        { src: '/brand/sprites/dragon.png', size: 'lg', flip: true },
+        { src: '/brand/sprites/prop-anvil.png', size: 'prop' },
+        { src: '/brand/sprites/rogue.png', size: 'md' },
+        { src: '/brand/sprites/prop-chest.png', size: 'prop' },
+      ]}
+    />
+
+    <div class="rpg-plaque border-b border-border pb-8">
+      <h1 class="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+        Shipped tools and runtimes
+      </h1>
+      <p class="mt-3 max-w-3xl text-base text-muted-foreground">
+        Neotales products are standalone binaries and runtimes with prebuilt release archives. Products with a dedicated product site link directly to it (<a href="https://vaeljs.com" target="_blank" rel="noopener noreferrer" class="text-vaeljs-jade-deep dark:text-vaeljs-jade underline">vaeljs.com</a>), while products without a standalone site host documentation generated from their repo <code>README.md</code> and <code>./docs/</code> right here under <code>/products/&lt;slug&gt;</code>, and library guides live under <a href="/libraries" class="text-moss-link underline">/libraries</a>.
+      </p>
+    </div>
+
+    <!-- VaelJS Product Card (Jade Accent) -->
+    <section
+      id={vaeljs.slug}
+      class="rpg-panel-emerald rounded-lg border-2 border-vaeljs-jade-deep/50 dark:border-vaeljs-jade/45 bg-card p-6 sm:p-10"
+    >
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="rpg-subpanel flex flex-col items-center justify-between rounded-lg border border-border bg-secondary p-6 lg:col-span-4">
+          <picture class="w-full flex justify-center">
+            <source srcset={vaeljs.images.secondaryWebp} type="image/webp" />
+            <img
+              src={vaeljs.images.secondary}
+              alt="VaelJS jade dragon mascot"
+              width="220"
+              height="256"
+              class="h-52 w-auto object-contain"
+            />
+          </picture>
+
+          <picture class="mt-4 w-full flex justify-center">
+            <source srcset={vaeljs.images.primaryWebp} type="image/webp" />
+            <img
+              src={vaeljs.images.primary}
+              alt="VaelJS dragon wordmark"
+              width="220"
+              height="116"
+              class="h-20 w-auto object-contain"
+            />
+          </picture>
+
+          <div class="mt-4 w-full border-t border-border pt-4 text-center">
+            <div class="font-mono text-xs font-medium text-vaeljs-jade-deep dark:text-vaeljs-jade">
+              VaelJS runtime (vjs and vjs-lite)
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between space-y-6 lg:col-span-8">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <h2 class="font-display text-3xl font-semibold text-foreground">
+                  <a
+                    href={vaeljs.externalDocsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-vaeljs-jade-deep dark:hover:text-vaeljs-jade hover:underline"
+                  >
+                    {vaeljs.name}
+                  </a>
+                </h2>
+                <span class="rounded border border-vaeljs-jade-deep/40 dark:border-vaeljs-jade/40 bg-secondary px-2.5 py-0.5 font-mono text-xs font-medium text-vaeljs-jade-deep dark:text-vaeljs-jade">
+                  {vaeljs.version}
+                </span>
+                <span class="font-mono text-xs text-muted-foreground">CLI: {vaeljs.cliCommand}</span>
+              </div>
+              <span class="font-mono text-xs text-muted-foreground">Released {vaeljs.releaseDate}</span>
+            </div>
+
+            <p class="mt-2 text-sm font-medium text-vaeljs-jade-deep dark:text-vaeljs-jade">{vaeljs.tagline}</p>
+            <p class="mt-2 text-sm leading-relaxed text-foreground">{vaeljs.description}</p>
+            <p class="mt-2 font-mono text-xs text-muted-foreground">{vaeljs.binarySummary}</p>
+
+            <ul class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {vaeljs.highlights.map((h) => (
+                <li class="rpg-subpanel flex items-start gap-2 rounded border border-border bg-secondary p-3 text-xs text-foreground">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-vaeljs-jade"></span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+
+            {vaeljs.crates && (
+              <div class="mt-6">
+                <div class="font-mono text-xs font-medium text-muted-foreground">
+                  Published crates on crates.io ({vaeljs.crates.length} crates at v0.0.0-alpha.7)
+                </div>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  {vaeljs.crates.map((crate) => (
+                    <a
+                      href={crate.cratesIoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="rounded border border-vaeljs-jade-deep/35 dark:border-vaeljs-jade/35 bg-secondary px-2.5 py-1 font-mono text-[11px] text-foreground hover:border-vaeljs-jade"
+                    >
+                      {crate.name} <span class="text-muted-foreground">{crate.version}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+            <div class="flex flex-wrap gap-1.5">
+              {vaeljs.stack.map((tech) => (
+                <span class="rounded border border-border bg-secondary px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+              <a
+                href={vaeljs.externalDocsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md bg-vaeljs-jade-deep dark:bg-vaeljs-jade px-4 py-2.5 font-medium text-forest-cream dark:text-forest-canvas transition-colors hover:opacity-90"
+              >
+                {vaeljs.externalDocsLabel}
+              </a>
+              <a
+                href={vaeljs.releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md border border-border bg-secondary px-4 py-2.5 text-foreground hover:bg-background"
+              >
+                Release {vaeljs.version}
+              </a>
+              <a
+                href={vaeljs.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md border border-border bg-card px-4 py-2.5 text-muted-foreground hover:text-foreground"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- neo-keepass (nkp) Card -->
+    <section
+      id={neoKeepass.slug}
+      class="rpg-panel rounded-lg border border-border bg-card p-6 sm:p-10"
+    >
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="rpg-subpanel flex flex-col items-center justify-between rounded-lg border border-border bg-secondary p-6 lg:col-span-4">
+          <picture class="flex justify-center">
+            <source
+              data-theme-crest-webp
+              srcset={neoKeepass.images.primaryWebp ?? neoKeepass.images.primary}
+              type={neoKeepass.images.primaryWebp ? 'image/webp' : 'image/png'}
+            />
+            <img
+              data-theme-crest
+              src={neoKeepass.images.primary}
+              alt={neoKeepass.images.alt}
+              width="200"
+              height="200"
+              class="h-44 w-44 object-contain"
+            />
+          </picture>
+
+          <div class="rpg-only items-center justify-center gap-3 pt-4" aria-hidden="true">
+            <span class="rpg-tile flex h-12 w-10 items-center justify-center p-0.5">
+              <img src="/brand/sprites/rogue.png" alt="" width="240" height="288" class="rpg-sprite h-11 w-9 object-contain" />
+            </span>
+            <span class="rpg-tile flex h-12 w-10 items-center justify-center p-1">
+              <img src="/brand/sprites/prop-chest.png" alt="" width="128" height="128" class="rpg-sprite h-8 w-8 object-contain" />
+            </span>
+          </div>
+
+          <div class="mt-4 w-full border-t border-border pt-4 text-center">
+            <div class="font-mono text-xs font-medium text-brass-ink">
+              neo-keepass (nkp) CLI and TUI
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between space-y-6 lg:col-span-8">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <h2 class="font-display text-3xl font-semibold text-foreground">
+                  <a href={neoKeepass.externalDocsUrl} class="hover:text-moss-link hover:underline">
+                    {neoKeepass.name}
+                  </a>
+                </h2>
+                <span class="rounded border border-border bg-secondary px-2.5 py-0.5 font-mono text-xs font-medium text-brass-ink">
+                  {neoKeepass.version}
+                </span>
+                <span class="font-mono text-xs text-muted-foreground">CLI: {neoKeepass.cliCommand}</span>
+              </div>
+              <span class="font-mono text-xs text-muted-foreground">Released {neoKeepass.releaseDate}</span>
+            </div>
+
+            <p class="mt-2 text-sm font-medium text-moss-link">{neoKeepass.tagline}</p>
+            <p class="mt-2 text-sm leading-relaxed text-foreground">{neoKeepass.description}</p>
+            <p class="mt-2 font-mono text-xs text-muted-foreground">{neoKeepass.binarySummary}</p>
+
+            <ul class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {neoKeepass.highlights.map((h) => (
+                <li class="rpg-subpanel flex items-start gap-2 rounded border border-border bg-secondary p-3 text-xs text-foreground">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+
+            {nkpDocs.length > 0 && (
+              <div class="mt-5 rounded border border-border bg-secondary p-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
+                  <span>Hosted documentation ({nkpDocs.length} pages synced from README &amp; ./docs)</span>
+                  <span>
+                    {nkpHowToDocs.length} How-To · {nkpRefDocs.length} Reference
+                  </span>
+                </div>
+                <div class="mt-2.5 flex flex-wrap items-center gap-1.5 font-mono text-xs">
+                  {nkpQuickLinks.map((item) => (
+                    <a
+                      href={item.href}
+                      class="rounded border border-border bg-card px-2.5 py-1 text-foreground hover:border-primary hover:text-moss-link"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                  {nkpHowToDocs[0] && (
+                    <a
+                      href={`/products/${nkpHowToDocs[0].slug}`}
+                      class="rounded border border-border bg-card px-2.5 py-1 text-muted-foreground hover:border-primary hover:text-foreground"
+                    >
+                      +{nkpHowToDocs.length} How-To
+                    </a>
+                  )}
+                  {nkpRefDocs[0] && (
+                    <a
+                      href={`/products/${nkpRefDocs[0].slug}`}
+                      class="rounded border border-border bg-card px-2.5 py-1 text-muted-foreground hover:border-primary hover:text-foreground"
+                    >
+                      +{nkpRefDocs.length} Reference
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div class="mt-4 rounded border border-border bg-secondary p-3.5 font-mono text-xs text-muted-foreground">
+              Built on hosted libraries: <a href="/libraries/rs-keepass" class="text-moss-link hover:underline">neotales-keepass</a> and <a href="/libraries/rs-age" class="text-moss-link hover:underline">neotales-age</a>.
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+            <div class="flex flex-wrap gap-1.5">
+              {neoKeepass.stack.map((tech) => (
+                <span class="rounded border border-border bg-secondary px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+              <a
+                href={neoKeepass.externalDocsUrl}
+                class="rounded-md bg-primary px-4 py-2.5 font-medium text-primary-foreground transition-colors hover:opacity-90"
+              >
+                {neoKeepass.externalDocsLabel}
+              </a>
+              <a
+                href={neoKeepass.releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md border border-border bg-secondary px-4 py-2.5 text-foreground hover:bg-background"
+              >
+                Release {neoKeepass.version}
+              </a>
+              <a
+                href={neoKeepass.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md border border-border bg-card px-4 py-2.5 text-muted-foreground hover:text-foreground"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

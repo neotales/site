@@ -1,0 +1,239 @@
+---
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/newsreader/600.css';
+import '@fontsource/newsreader/700.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/silkscreen/400.css';
+import '@fontsource/silkscreen/700.css';
+import '@styles/global.css';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  canonicalURL?: URL | string;
+  type?: 'website' | 'article';
+  pubDate?: Date;
+  updatedDate?: Date;
+}
+
+const {
+  title,
+  description = 'Neotales: single-binary developer tools and libraries across Rust and TypeScript/JS, including VaelJS, neo-keepass (nkp), 64 crates on crates.io, and 19 packages on JSR and npm.',
+  image = '/brand/neotales-mark-original-transparent.png',
+  canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://neotales.dev'),
+  type = 'website',
+  pubDate,
+  updatedDate,
+} = Astro.props;
+
+const fullTitle = title.includes('Neotales') ? title : `${title} | Neotales`;
+const ogImageURL = new URL(image, Astro.site ?? 'https://neotales.dev').toString();
+---
+
+<!doctype html>
+<html lang="en" class="dark" data-nt-theme="purple-clean">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <script is:inline>
+      (() => {
+        const STORAGE_KEY = 'neotales-theme-v2';
+        const LEGACY_KEY = 'neotales-theme';
+        const DEFAULT_THEME = 'purple-clean';
+        const LIGHT_THEMES = { 'parchment-light': true, 'purple-light': true };
+        const CRESTS = {
+          'purple-clean': {
+            png: '/brand/neotales-mark-original-transparent.png',
+            webp: '',
+            sm: '/brand/neotales-mark-original-transparent.png',
+          },
+          'purple-light': {
+            png: '/brand/neotales-mark-original-transparent.png',
+            webp: '',
+            sm: '/brand/neotales-mark-original-transparent.png',
+          },
+          'forest-dark': {
+            png: '/brand/neotales-mark-forest-256.png',
+            webp: '/brand/neotales-mark-forest-256.webp',
+            sm: '/brand/neotales-mark-forest-64.png',
+          },
+          'parchment-light': {
+            png: '/brand/neotales-mark-forest-256.png',
+            webp: '/brand/neotales-mark-forest-256.webp',
+            sm: '/brand/neotales-mark-forest-64.png',
+          },
+          'ember-forge': {
+            png: '/brand/neotales-mark-ember-256.png',
+            webp: '/brand/neotales-mark-ember-256.webp',
+            sm: '/brand/neotales-mark-ember-256.png',
+          },
+          'cobalt-archive': {
+            png: '/brand/neotales-mark-cobalt-256.png',
+            webp: '/brand/neotales-mark-cobalt-256.webp',
+            sm: '/brand/neotales-mark-cobalt-256.png',
+          },
+          'fantasy-rpg': {
+            png: '/brand/neotales-mark-forest-256.png',
+            webp: '/brand/neotales-mark-forest-256.webp',
+            sm: '/brand/neotales-mark-forest-64.png',
+          },
+        };
+
+        function resolveInitialTheme() {
+          try {
+            const v2 = localStorage.getItem(STORAGE_KEY);
+            if (v2 && Object.prototype.hasOwnProperty.call(CRESTS, v2)) {
+              return v2;
+            }
+            const legacy = localStorage.getItem(LEGACY_KEY);
+            if (legacy === 'light') {
+              localStorage.setItem(STORAGE_KEY, 'purple-light');
+              return 'purple-light';
+            }
+            if (legacy === 'dark') {
+              localStorage.setItem(STORAGE_KEY, 'purple-clean');
+              return 'purple-clean';
+            }
+          } catch {
+            // Storage unavailable; keep default
+          }
+          return DEFAULT_THEME;
+        }
+
+        function syncCrests(themeId) {
+          const entry = CRESTS[themeId] || CRESTS[DEFAULT_THEME];
+          const imgs = document.querySelectorAll('img[data-theme-crest]');
+          for (const img of imgs) {
+            const variant = img.getAttribute('data-theme-crest');
+            const nextSrc = variant === 'sm' ? entry.sm : entry.png;
+            if (img.getAttribute('src') !== nextSrc) {
+              img.setAttribute('src', nextSrc);
+            }
+          }
+          const sources = document.querySelectorAll('source[data-theme-crest-webp]');
+          for (const srcEl of sources) {
+            const nextSrcset = entry.webp || entry.png;
+            const nextType = entry.webp ? 'image/webp' : 'image/png';
+            if (srcEl.getAttribute('srcset') !== nextSrcset) {
+              srcEl.setAttribute('srcset', nextSrcset);
+            }
+            if (srcEl.getAttribute('type') !== nextType) {
+              srcEl.setAttribute('type', nextType);
+            }
+          }
+        }
+
+        function applyTheme(themeId, persist) {
+          const resolved = Object.prototype.hasOwnProperty.call(CRESTS, themeId)
+            ? themeId
+            : DEFAULT_THEME;
+          const root = document.documentElement;
+          root.dataset.ntTheme = resolved;
+          if (Object.prototype.hasOwnProperty.call(LIGHT_THEMES, resolved)) {
+            root.classList.remove('dark');
+            root.classList.add('light');
+          } else {
+            root.classList.remove('light');
+            root.classList.add('dark');
+          }
+          if (persist) {
+            try {
+              localStorage.setItem(STORAGE_KEY, resolved);
+            } catch {
+              // Storage unavailable
+            }
+          }
+          syncCrests(resolved);
+          try {
+            window.dispatchEvent(new CustomEvent('neotales-theme-change', { detail: { theme: resolved } }));
+          } catch {
+            // Ignore in restricted environments
+          }
+          return resolved;
+        }
+
+        window.__neotalesApplyTheme = applyTheme;
+        window.__neotalesSyncCrests = () => syncCrests(document.documentElement.dataset.ntTheme || DEFAULT_THEME);
+        applyTheme(resolveInitialTheme(), false);
+      })();
+    </script>
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.toString()} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/neotales-mark-forest-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/brand/neotales-mark-forest-16.png" />
+
+    <link rel="alternate" type="application/rss+xml" title="Neotales Master RSS Feed" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Neotales Shipped Updates RSS Feed" href="/updates/rss.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Neotales" />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    {pubDate && <meta property="article:published_time" content={pubDate.toISOString()} />}
+    {updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/25 selection:text-foreground">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+    >
+      Skip to content
+    </a>
+
+    <Header />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <script is:inline>
+      (() => {
+        if (typeof window.__neotalesSyncCrests === 'function') {
+          window.__neotalesSyncCrests();
+        }
+        const SWATCHES = {
+          'purple-clean': '#B89BF5',
+          'purple-light': '#5B38A8',
+          'forest-dark': '#45D175',
+          'parchment-light': '#166534',
+          'ember-forge': '#F28D49',
+          'cobalt-archive': '#7BA7FA',
+          'fantasy-rpg': '#D1A13D',
+        };
+        const active = document.documentElement.getAttribute('data-nt-theme') || 'purple-clean';
+        const resolved = Object.prototype.hasOwnProperty.call(SWATCHES, active) ? active : 'purple-clean';
+        for (const select of document.querySelectorAll('select[data-theme-select]')) {
+          if (select.value !== resolved) {
+            select.value = resolved;
+          }
+        }
+        for (const dot of document.querySelectorAll('[data-theme-dot]')) {
+          dot.style.backgroundColor = SWATCHES[resolved];
+        }
+      })();
+    </script>
+  </body>
+</html>

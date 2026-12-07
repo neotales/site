@@ -1,0 +1,667 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* 1. Amethyst Clean (purple-clean, default) */
+  :root,
+  .dark,
+  :root.dark,
+  :root[data-nt-theme="purple-clean"] {
+    color-scheme: dark;
+    --background: 260 18% 7%;        /* #100E14 */
+    --foreground: 258 38% 95%;       /* #F0EDF7 */
+    --card: 258 20% 10%;             /* #17141E */
+    --card-foreground: 258 38% 95%;
+    --popover: 258 20% 10%;
+    --popover-foreground: 258 38% 95%;
+    --primary: 261 46% 49%;          /* #6D44B8 */
+    --primary-foreground: 257 54% 97%; /* #F7F5FC */
+    --secondary: 258 19% 14%;        /* #201C29 */
+    --secondary-foreground: 258 38% 95%;
+    --muted: 258 19% 14%;
+    --muted-foreground: 257 15% 69%; /* #ABA4BC */
+    --accent: 261 28% 16%;
+    --accent-foreground: 261 74% 82%;
+    --destructive: 352 68% 62%;      /* #E05C6E */
+    --destructive-foreground: 260 18% 7%; /* #100E14 */
+    --border: 258 18% 21%;           /* #312B3E */
+    --border-subtle: 258 18% 16%;
+    --input: 258 18% 47%;
+    --ring: 259 83% 78%;             /* #B89BF5 */
+    --link-ink: #B89BF5;
+    --moss-link: var(--link-ink);
+    --brass: #C9A45C;
+    --brass-ink: #E0BE78;
+    --brass-rule: #C9A45C;
+    --terracotta: #E05C6E;
+    --radius: 0.5rem;
+  }
+
+  /* 2. Amethyst Light (purple-light) */
+  :root[data-nt-theme="purple-light"] {
+    color-scheme: light;
+    --background: 260 33% 97%;       /* #F6F4FA */
+    --foreground: 256 33% 11%;       /* #181326 */
+    --card: 260 50% 99%;             /* #FDFCFE */
+    --card-foreground: 256 33% 11%;
+    --popover: 260 50% 99%;
+    --popover-foreground: 256 33% 11%;
+    --primary: 259 50% 44%;          /* #5B38A8 */
+    --primary-foreground: 260 100% 99%; /* #FAF8FF */
+    --secondary: 261 38% 93%;        /* #ECE7F5 */
+    --secondary-foreground: 256 33% 11%;
+    --muted: 261 38% 93%;
+    --muted-foreground: 259 17% 36%; /* #554B6B */
+    --accent: 260 44% 91%;
+    --accent-foreground: 259 50% 34%;
+    --destructive: 5 65% 44%;        /* #B83227 */
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 26% 85%;
+    --border-subtle: 260 28% 90%;
+    --input: 260 19% 54%;
+    --ring: 259 50% 44%;
+    --link-ink: #512F9E;
+    --moss-link: var(--link-ink);
+    --brass: #8C6018;
+    --brass-ink: #764F14;
+    --brass-rule: #9E7124;
+    --terracotta: #B83227;
+    --radius: 0.5rem;
+  }
+
+  /* 3. Forest Dark (forest-dark) */
+  :root[data-nt-theme="forest-dark"] {
+    color-scheme: dark;
+    --background: 132 17% 6%;        /* #0C110D */
+    --foreground: 85 20% 94%;        /* #EFF2EB */
+    --card: 137 15% 9%;              /* #131A15 */
+    --card-foreground: 85 20% 94%;   /* #EFF2EB */
+    --popover: 137 15% 9%;           /* #131A15 */
+    --popover-foreground: 85 20% 94%;
+    --primary: 141 60% 31%;          /* #1F7D40 Forest Green */
+    --primary-foreground: 90 33% 97%;/* #F7F9F5 */
+    --secondary: 138 16% 12%;        /* #1A241D */
+    --secondary-foreground: 85 20% 94%;
+    --muted: 138 16% 12%;            /* #1A241D */
+    --muted-foreground: 136 8% 67%;  /* #A5B0A8 */
+    --accent: 140 32% 13%;           /* #162B1D */
+    --accent-foreground: 140 62% 76%;/* #9CE8B5 */
+    --destructive: 11 64% 59%;       /* #D96B52 */
+    --destructive-foreground: 132 17% 6%; /* #0C110D */
+    --border: 135 17% 19%;           /* #28382C */
+    --border-subtle: 135 16% 14%;    /* #1E2921 */
+    --input: 135 17% 38%;
+    --ring: 141 60% 55%;             /* #45D175 */
+    --link-ink: #45D175;
+    --moss-link: var(--link-ink);
+    --brass: #D4A338;
+    --brass-ink: #E8BE5A;
+    --brass-rule: #D4A338;
+    --terracotta: #D96B52;
+  }
+
+  /* 4. Forest Light (parchment-light) */
+  :root[data-nt-theme="parchment-light"] {
+    color-scheme: light;
+    --background: 45 33% 93%;        /* #F4F1E8 */
+    --foreground: 132 10% 10%;       /* #171C18 */
+    --card: 45 40% 96%;              /* #FAF8F2 */
+    --card-foreground: 132 10% 10%;  /* #171C18 */
+    --popover: 45 40% 96%;           /* #FAF8F2 */
+    --popover-foreground: 132 10% 10%;
+    --primary: 142 64% 24%;          /* #166534 Forest Green */
+    --primary-foreground: 45 40% 96%;/* #FAF8F2 */
+    --secondary: 44 26% 87%;         /* #E8E3D5 */
+    --secondary-foreground: 132 10% 10%;
+    --muted: 44 26% 87%;             /* #E8E3D5 */
+    --muted-foreground: 132 6% 31%;  /* #4A544C */
+    --accent: 140 24% 89%;           /* #DCE9DF */
+    --accent-foreground: 142 64% 20%;/* #12532A */
+    --destructive: 9 65% 38%;        /* #9E3322 */
+    --destructive-foreground: 45 40% 96%;
+    --border: 44 17% 76%;            /* #CCC6B6 */
+    --border-subtle: 44 20% 82%;     /* #DCD7C8 */
+    --input: 44 17% 48%;
+    --ring: 142 64% 24%;
+    --link-ink: #156132;
+    --moss-link: var(--link-ink);
+    --brass: #9A6B1E;
+    --brass-ink: #7D5419;
+    --brass-rule: #9A6B1E;
+    --terracotta: #9E3322;
+    --radius: 0.5rem;
+  }
+
+  /* 5. Ember Orange (ember-forge) */
+  :root[data-nt-theme="ember-forge"] {
+    color-scheme: dark;
+    --background: 20 20% 6%;         /* #120E0C */
+    --foreground: 28 35% 93%;        /* #F3ECE6 */
+    --card: 20 20% 9%;               /* #1B1512 */
+    --card-foreground: 28 35% 93%;
+    --popover: 20 20% 9%;
+    --popover-foreground: 28 35% 93%;
+    --primary: 21 84% 39%;           /* #B84B10 */
+    --primary-foreground: 30 44% 96%;/* #FAF6F2 */
+    --secondary: 22 21% 12%;         /* #251D18 */
+    --secondary-foreground: 28 35% 93%;
+    --muted: 22 21% 12%;
+    --muted-foreground: 25 15% 66%;  /* #B5A69B */
+    --accent: 22 36% 15%;
+    --accent-foreground: 28 88% 78%;
+    --destructive: 8 70% 60%;        /* #E0634D */
+    --destructive-foreground: 20 20% 6%; /* #120E0C */
+    --border: 23 22% 19%;            /* #3A2D25 */
+    --border-subtle: 22 20% 15%;
+    --input: 23 20% 41%;
+    --ring: 24 87% 62%;              /* #F28D49 */
+    --link-ink: #F28D49;
+    --moss-link: var(--link-ink);
+    --brass: #D6A53A;
+    --brass-ink: #EBC162;
+    --brass-rule: #D6A53A;
+    --terracotta: #E0634D;
+  }
+
+  /* 6. Royal Blue (cobalt-archive) — Strictly zero cyan */
+  :root[data-nt-theme="cobalt-archive"] {
+    color-scheme: dark;
+    --background: 220 33% 7%;        /* #0C1018 */
+    --foreground: 215 46% 95%;       /* #ECF1F8 */
+    --card: 221 33% 11%;             /* #131A26 */
+    --card-foreground: 215 46% 95%;
+    --popover: 221 33% 11%;
+    --popover-foreground: 215 46% 95%;
+    --primary: 220 67% 43%;          /* #2454B5 */
+    --primary-foreground: 214 54% 97%; /* #F5F8FC */
+    --secondary: 221 32% 15%;        /* #1A2434 */
+    --secondary-foreground: 215 46% 95%;
+    --muted: 221 32% 15%;
+    --muted-foreground: 219 21% 69%; /* #9EAAC0 */
+    --accent: 220 42% 16%;
+    --accent-foreground: 218 84% 82%;
+    --destructive: 8 68% 62%;        /* #E06C59 */
+    --destructive-foreground: 220 33% 7%; /* #0C1018 */
+    --border: 220 30% 23%;           /* #29374F */
+    --border-subtle: 220 30% 18%;
+    --input: 220 28% 46%;
+    --ring: 219 92% 73%;             /* #7BA7FA */
+    --link-ink: #7BA7FA;
+    --moss-link: var(--link-ink);
+    --brass: #D6A844;
+    --brass-ink: #ECC265;
+    --brass-rule: #D6A844;
+    --terracotta: #E06C59;
+  }
+
+  /* 7. Fantasy 8-Bit (fantasy-rpg) */
+  :root[data-nt-theme="fantasy-rpg"] {
+    color-scheme: dark;
+    --background: 253 33% 10.6%;     /* #161224 */
+    --foreground: 41 53% 89%;        /* #F2E9D5 */
+    --card: 254 33% 13%;             /* #1B162C */
+    --card-foreground: 41 53% 89%;
+    --popover: 254 33% 13%;
+    --popover-foreground: 41 53% 89%;
+    --primary: 141 60% 31%;          /* #1F7D40 */
+    --primary-foreground: 90 33% 97%;/* #F7F9F5 */
+    --secondary: 256 32% 16.7%;      /* #241D38 */
+    --secondary-foreground: 41 53% 89%;
+    --muted: 256 32% 16.7%;
+    --muted-foreground: 39 20% 64%;  /* #B5A88F */
+    --accent: 140 32% 14%;
+    --accent-foreground: 140 62% 76%;
+    --destructive: 11 72% 65%;       /* #E67D65 */
+    --destructive-foreground: 253 33% 10.6%; /* #161224 */
+    --border: 38 57% 31%;            /* #7D5C22 */
+    --border-subtle: 38 45% 23%;
+    --input: 38 57% 46%;             /* #B88732 */
+    --ring: 139 59% 58%;             /* #56D47E */
+    --link-ink: #56D47E;
+    --moss-link: var(--link-ink);
+    --brass: #D1A13D;
+    --brass-ink: #EBC367;
+    --brass-rule: #D1A13D;
+    --terracotta: #E67D65;
+    --radius: 0px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  neotales-theme-select option {
+    background-color: hsl(var(--card));
+    color: hsl(var(--foreground));
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+}
+
+@layer utilities {
+  .text-moss-link {
+    color: var(--moss-link);
+  }
+  .text-brass-ink {
+    color: var(--brass-ink);
+  }
+  .border-brass-rule {
+    border-color: var(--brass-rule);
+  }
+
+  /* Crisp forged gold corner brackets for framed emblem panels */
+  .crest-frame {
+    position: relative;
+  }
+  .crest-frame::before,
+  .crest-frame::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    border-color: var(--brass-rule);
+    border-style: solid;
+  }
+  .crest-frame::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+  }
+  .crest-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+  }
+
+  .brass-rule {
+    height: 1px;
+    background: var(--brass-rule);
+    opacity: 0.45;
+  }
+}
+
+/* RPG-only elements are hidden cleanly in all other 6 themes */
+.rpg-only,
+.rpg-only-block,
+.rpg-only-grid {
+  display: none;
+}
+
+.rpg-sprite,
+.rpg-scene-img {
+  image-rendering: auto;
+}
+
+/* Shiki code blocks across all dark themes and light themes */
+html.dark .astro-code {
+  background-color: hsl(var(--secondary)) !important;
+  color: var(--shiki-dark) !important;
+}
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+}
+
+/* ============================================================================
+   Fantasy 8-Bit HD-2D CSS Zen Garden Skin (strictly scoped to fantasy-rpg ONLY)
+   Zero CSS blurs, zero cyan, 9-slice pixel borders, overworld biome & midnight velvet
+   ============================================================================ */
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-only {
+  display: flex;
+}
+:root[data-nt-theme="fantasy-rpg"] .rpg-only-block {
+  display: block;
+}
+:root[data-nt-theme="fantasy-rpg"] .rpg-only-grid {
+  display: grid;
+}
+
+:root[data-nt-theme="fantasy-rpg"] body {
+  background-color: #151226;
+  background-image: url('/brand/rpg/bg-biome-overworld.webp');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+  image-rendering: auto;
+}
+
+:root[data-nt-theme="fantasy-rpg"] h1,
+:root[data-nt-theme="fantasy-rpg"] h2,
+:root[data-nt-theme="fantasy-rpg"] h3,
+:root[data-nt-theme="fantasy-rpg"] h4,
+:root[data-nt-theme="fantasy-rpg"] .rpg-hud-heading {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #FAF2DF;
+  text-shadow: 0 2px 0 #090612, 1px 1px 0 #090612;
+}
+
+:root[data-nt-theme="fantasy-rpg"] button,
+:root[data-nt-theme="fantasy-rpg"] th,
+:root[data-nt-theme="fantasy-rpg"] .rpg-hud-font {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+}
+
+/* Carved dark oak timber header & footer */
+:root[data-nt-theme="fantasy-rpg"] .rpg-header {
+  background-image: url('/brand/rpg/bg-wood-header.png');
+  background-repeat: repeat;
+  background-size: 128px 64px;
+  background-color: #1A120E;
+  border-bottom: 3px solid #B88A32;
+  box-shadow: 0 2px 0 0 #090610, inset 0 -2px 0 0 #4D351A;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-header #mobile-nav-drawer {
+  background-color: #1B162C;
+  border-top: 2px solid #8E6828;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-header a[href="/"] span.font-display {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #FAF2DF;
+  text-shadow: 0 2px 0 #090612, 1px 1px 0 #090612;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-header nav[aria-label="Main navigation"] a {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: -0.02em;
+  padding: 0.375rem 0.625rem;
+  white-space: nowrap;
+  border-radius: 0;
+  background-color: #241D38;
+  color: #F2E9D5;
+  border: 2px solid #8E6828;
+  box-shadow: inset 1px 1px 0 0 #C99A3B, inset -1px -1px 0 0 #120B17, 2px 2px 0 0 #090610;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-header nav[aria-label="Main navigation"] a:hover {
+  background-color: #30264A;
+  border-color: #D8A842;
+  color: #FFFFFF;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-header nav[aria-label="Main navigation"] a[aria-current="page"] {
+  background-color: #1F7D40;
+  border-color: #EBC367;
+  color: #F7F9F5;
+  box-shadow: inset 1px 1px 0 0 #4FD67D, inset -1px -1px 0 0 #114A25, 2px 2px 0 0 #090610;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-header a[href="/search"],
+:root[data-nt-theme="fantasy-rpg"] .rpg-header a[href="/rss.xml"],
+:root[data-nt-theme="fantasy-rpg"] .rpg-header #mobile-menu-toggle,
+:root[data-nt-theme="fantasy-rpg"] neotales-theme-select select {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  border-radius: 0;
+  background-color: #241D38;
+  border: 2px solid #8E6828;
+  box-shadow: inset 1px 1px 0 0 #C99A3B, inset -1px -1px 0 0 #120B17, 2px 2px 0 0 #090610;
+}
+
+:root[data-nt-theme="fantasy-rpg"] neotales-theme-select [data-theme-dot] {
+  border-radius: 0;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-footer {
+  background-image: url('/brand/rpg/bg-wood-header.png');
+  background-repeat: repeat;
+  background-size: 128px 64px;
+  background-color: #1A120E;
+  border-top: 3px solid #B88A32;
+  box-shadow: 0 -2px 0 0 #090610, inset 0 2px 0 0 #4D351A;
+}
+
+/* 9-Slice RPG Windows with 0-blur stepped HD-2D diorama elevation */
+:root[data-nt-theme="fantasy-rpg"] .rpg-panel {
+  background-image: url('/brand/rpg/bg-panel-weave.png');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  background-color: #161224;
+  background-clip: padding-box;
+  border: 14px solid transparent;
+  border-image-source: url('/brand/rpg/frame-gold-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 14px;
+  border-image-repeat: round;
+  border-radius: 0;
+  box-shadow: 0 6px 0 0 rgba(7, 5, 14, 0.78), 0 0 0 1px #090612;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-panel-emerald {
+  background-image: url('/brand/rpg/bg-panel-weave.png');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  background-color: #161224;
+  background-clip: padding-box;
+  border: 14px solid transparent;
+  border-image-source: url('/brand/rpg/frame-emerald-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 14px;
+  border-image-repeat: round;
+  border-radius: 0;
+  box-shadow: 0 6px 0 0 rgba(7, 5, 14, 0.78), 0 0 0 1px #090612;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-subpanel {
+  background-color: #161224;
+  background-clip: padding-box;
+  border: 10px solid transparent;
+  border-image-source: url('/brand/rpg/frame-bronze-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 10px;
+  border-image-repeat: round;
+  border-radius: 0;
+  box-shadow: 0 2px 0 0 #090610;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-plaque {
+  background-color: #161224;
+  background-image: url('/brand/rpg/bg-panel-weave.png');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  background-clip: padding-box;
+  border: 10px solid transparent;
+  border-image-source: url('/brand/rpg/frame-bronze-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 10px;
+  border-image-repeat: round;
+  border-radius: 0;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 6px 0 0 rgba(7, 5, 14, 0.78), 0 0 0 1px #090612;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-plaque h1,
+:root[data-nt-theme="fantasy-rpg"] .rpg-plaque h2 {
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(209, 161, 61, 0.42);
+  box-shadow: 0 1px 0 0 rgba(9, 6, 18, 0.85);
+}
+
+:root[data-nt-theme="fantasy-rpg"] a.rpg-plaque {
+  display: inline-block;
+  padding: 0.5rem 0.875rem;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-scene-frame {
+  background-color: #161224;
+  background-clip: padding-box;
+  border: 14px solid transparent;
+  border-image-source: url('/brand/rpg/frame-gold-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 14px;
+  border-image-repeat: round;
+  border-radius: 0;
+  box-shadow: 0 6px 0 0 rgba(7, 5, 14, 0.78), 0 0 0 1px #090612;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rounded,
+:root[data-nt-theme="fantasy-rpg"] .rounded-md,
+:root[data-nt-theme="fantasy-rpg"] .rounded-lg,
+:root[data-nt-theme="fantasy-rpg"] .rounded-xl {
+  border-radius: 0;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .crest-frame::before,
+:root[data-nt-theme="fantasy-rpg"] .crest-frame::after {
+  display: none;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-stud {
+  display: none;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .rpg-tile {
+  border: 2px solid #9E752B;
+  border-radius: 0;
+  background-color: #161224;
+  box-shadow: inset 1px 1px 0 0 #EBC367, inset -1px -1px 0 0 #3D2B14, 2px 2px 0 0 #090610;
+}
+
+/* Pixel filigree horizontal divider */
+:root[data-nt-theme="fantasy-rpg"] .brass-rule,
+:root[data-nt-theme="fantasy-rpg"] .prose hr {
+  border: 0;
+  height: 24px;
+  opacity: 1;
+  background:
+    url('/brand/rpg/divider-filigree.png') center center no-repeat,
+    linear-gradient(to bottom, transparent 10px, #8F6822 10px, #D8A842 12px, #4D351A 14px, transparent 14px);
+  background-size: 320px 24px, 100% 24px;
+  image-rendering: pixelated;
+}
+
+/* Carved 3D pixel buttons */
+:root[data-nt-theme="fantasy-rpg"] a.bg-primary,
+:root[data-nt-theme="fantasy-rpg"] button.bg-primary {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 12px;
+  border-radius: 0;
+  border: 2px solid #09060B;
+  background-color: #1F7D40;
+  color: #F7F9F5;
+  box-shadow: inset 2px 2px 0 0 #4FD67D, inset -2px -2px 0 0 #114A25, 3px 3px 0 0 #09060B;
+}
+
+:root[data-nt-theme="fantasy-rpg"] a.bg-primary:active,
+:root[data-nt-theme="fantasy-rpg"] button.bg-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: inset 2px 2px 0 0 #114A25, 1px 1px 0 0 #09060B;
+}
+
+:root[data-nt-theme="fantasy-rpg"] a.bg-vaeljs-jade-deep {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 12px;
+  border-radius: 0;
+  border: 2px solid #09060B;
+  box-shadow: inset 2px 2px 0 0 #8CE6B8, inset -2px -2px 0 0 #1E6B47, 3px 3px 0 0 #09060B;
+}
+
+:root[data-nt-theme="fantasy-rpg"] a.bg-vaeljs-jade-deep:active {
+  transform: translate(2px, 2px);
+  box-shadow: inset 2px 2px 0 0 #1E6B47, 1px 1px 0 0 #09060B;
+}
+
+:root[data-nt-theme="fantasy-rpg"] a.rounded-md.border.bg-card:not(.rpg-panel):not(.rpg-panel-emerald),
+:root[data-nt-theme="fantasy-rpg"] a.rounded-md.border.bg-secondary:not(.rpg-panel):not(.rpg-panel-emerald),
+:root[data-nt-theme="fantasy-rpg"] a.rounded-md.bg-destructive,
+:root[data-nt-theme="fantasy-rpg"] button.rounded-md.border,
+:root[data-nt-theme="fantasy-rpg"] button[data-activate-theme]:not(.bg-primary),
+:root[data-nt-theme="fantasy-rpg"] button[data-eco-btn]:not(.bg-primary) {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 12px;
+  border-radius: 0;
+  border: 2px solid #8E6828;
+  box-shadow: inset 1px 1px 0 0 #C99A3B, inset -1px -1px 0 0 #120B17, 2px 2px 0 0 #09060B;
+}
+
+:root[data-nt-theme="fantasy-rpg"] input[type="search"] {
+  background-color: #100D1B;
+  border: 2px solid #8E6828;
+  border-radius: 0;
+  color: #F2E9D5;
+  box-shadow: inset 0 2px 0 0 #090610;
+}
+
+/* RPG Inventory Tables & Recessed Terminal Code Blocks */
+:root[data-nt-theme="fantasy-rpg"] table thead,
+:root[data-nt-theme="fantasy-rpg"] .prose table thead {
+  background-color: #241D38;
+  border-bottom: 2px solid #B88A32;
+}
+
+:root[data-nt-theme="fantasy-rpg"] table th,
+:root[data-nt-theme="fantasy-rpg"] .prose table th {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #EBC367;
+}
+
+:root[data-nt-theme="fantasy-rpg"] table tbody tr:nth-child(odd),
+:root[data-nt-theme="fantasy-rpg"] .prose table tbody tr:nth-child(odd) {
+  background-color: #161224;
+}
+
+:root[data-nt-theme="fantasy-rpg"] table tbody tr:nth-child(even),
+:root[data-nt-theme="fantasy-rpg"] .prose table tbody tr:nth-child(even) {
+  background-color: #1D172E;
+}
+
+:root[data-nt-theme="fantasy-rpg"] table tbody tr,
+:root[data-nt-theme="fantasy-rpg"] .prose table tbody tr {
+  border-color: #4D351A;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .astro-code,
+:root[data-nt-theme="fantasy-rpg"] .prose pre {
+  background-color: #100D1B !important;
+  border: 2px solid #9E752B !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px #090610, inset 0 2px 0 0 #241D38;
+}
+
+:root[data-nt-theme="fantasy-rpg"] .prose blockquote {
+  background-color: #1D172E;
+  border-left: 4px solid #D8A842;
+  border-top: 1px solid #5C431B;
+  border-right: 1px solid #5C431B;
+  border-bottom: 1px solid #5C431B;
+  padding: 0.75rem 1rem;
+}

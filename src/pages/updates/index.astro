@@ -1,0 +1,124 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import RpgSceneBanner from '@components/RpgSceneBanner.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '@lib/utils';
+
+const updates = (await getCollection('updates')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title="Updates | Shipped Releases & Published Packages"
+  description="Chronological log of shipped Neotales products and published library releases on GitHub, crates.io, JSR, and npm."
+>
+  <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
+    <RpgSceneBanner
+      compact
+      sprites={[
+        { src: '/brand/sprites/bard.png', size: 'md' },
+        { src: '/brand/sprites/ranger.png', size: 'md' },
+        { src: '/brand/sprites/prop-chest.png', size: 'prop' },
+        { src: '/brand/sprites/prop-signpost.png', size: 'prop' },
+        { src: '/brand/sprites/prop-campfire.png', size: 'prop' },
+      ]}
+    />
+
+    <div class="rpg-plaque border-b border-border pb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div>
+        <h1 class="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          Shipped updates
+        </h1>
+        <p class="mt-3 max-w-2xl text-base text-muted-foreground">
+          Every release logged here links directly to its GitHub release tag, repository, or published registry packages.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0 font-mono text-xs">
+        <a
+          href="/updates/rss.xml"
+          class="rounded-md border border-border bg-destructive px-3.5 py-2 font-medium text-destructive-foreground hover:opacity-90"
+        >
+          Updates RSS (/updates/rss.xml)
+        </a>
+        <a
+          href="/rss.xml"
+          class="rounded-md border border-border bg-card px-3.5 py-2 text-foreground hover:bg-secondary"
+        >
+          Master RSS (/rss.xml)
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-10 space-y-6">
+      {updates.map((item) => (
+        <article class="rpg-panel rounded-lg border border-border bg-card p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4 font-mono text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <time datetime={item.data.pubDate.toISOString()} class="font-medium text-foreground">
+                {formatDate(item.data.pubDate)}
+              </time>
+              <span class="rounded border border-border bg-secondary px-2 py-0.5 text-moss-link">
+                {item.data.category}
+              </span>
+              <span class="rounded border border-border px-2 py-0.5 text-foreground">
+                {item.data.target}
+              </span>
+              {item.data.version && (
+                <span class="text-brass-ink">{item.data.version}</span>
+              )}
+            </div>
+
+            {item.data.commitOrTag && (
+              <span class="text-muted-foreground">{item.data.commitOrTag}</span>
+            )}
+          </div>
+
+          <h2 class="mt-4 font-display text-2xl font-semibold text-foreground">
+            <a href={`/updates/${item.slug}`} class="hover:text-moss-link">{item.data.title}</a>
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            {item.data.description}
+          </p>
+
+          {item.data.highlights.length > 0 && (
+            <ul class="rpg-subpanel mt-4 space-y-1.5 rounded border border-border bg-secondary p-4 text-xs text-foreground">
+              {item.data.highlights.map((h) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1 font-mono text-xs">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                href={item.data.changeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md bg-primary px-3.5 py-2 font-medium text-primary-foreground hover:opacity-90"
+              >
+                Release / repository
+              </a>
+              {item.data.docsUrl && (
+                <a
+                  href={item.data.docsUrl}
+                  class="rounded-md border border-border bg-secondary px-3.5 py-2 text-foreground hover:bg-background"
+                >
+                  Docs ({item.data.docsUrl})
+                </a>
+              )}
+            </div>
+
+            <a href={`/updates/${item.slug}`} class="text-moss-link hover:underline">
+              Release notes
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

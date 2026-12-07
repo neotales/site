@@ -1,0 +1,67 @@
+---
+interface SpriteSlot {
+  src: string;
+  size?: 'lg' | 'md' | 'prop';
+  flip?: boolean;
+}
+
+interface Props {
+  scene?: 'overworld' | 'camp';
+  compact?: boolean;
+  sprites: SpriteSlot[];
+  class?: string;
+}
+
+const {
+  scene = 'overworld',
+  compact = false,
+  sprites,
+  class: className = '',
+} = Astro.props;
+
+const sceneConfig =
+  scene === 'camp'
+    ? {
+        src: '/brand/rpg/scene-camp-footer.webp',
+        width: 1440,
+        height: 420,
+      }
+    : {
+        src: '/brand/rpg/scene-overworld-hero.webp',
+        width: 1440,
+        height: 540,
+      };
+
+const sizeClassMap: Record<'lg' | 'md' | 'prop', string> = {
+  lg: 'w-20 h-24 sm:w-[112px] sm:h-[134px] object-contain object-bottom',
+  md: 'w-16 h-20 sm:w-24 sm:h-[115px] object-contain object-bottom',
+  prop: 'w-12 h-12 sm:w-16 sm:h-16 object-contain object-bottom',
+};
+---
+
+<div class={`rpg-only-block ${className}`} aria-hidden="true">
+  <div class="rpg-scene-frame relative overflow-hidden">
+    <img
+      src={sceneConfig.src}
+      alt=""
+      width={sceneConfig.width}
+      height={sceneConfig.height}
+      class={`rpg-scene-img block w-full object-cover object-bottom ${
+        compact ? 'h-[184px] sm:h-[220px]' : 'h-[280px] sm:h-[340px]'
+      }`}
+    />
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-evenly gap-1 px-2 pb-1.5 sm:px-8 sm:pb-2.5">
+      {sprites.map((item) => (
+        <img
+          src={item.src}
+          alt=""
+          width={item.size === 'prop' ? 128 : 240}
+          height={item.size === 'prop' ? 128 : 288}
+          class={`rpg-sprite shrink-0 ${sizeClassMap[item.size ?? 'md']} ${
+            item.flip ? '-scale-x-100' : ''
+          }`}
+        />
+      ))}
+    </div>
+  </div>
+</div>

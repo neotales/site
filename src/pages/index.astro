@@ -1,0 +1,468 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { products } from '@data/products';
+import { libraries, allPublishedCrates, allPublishedJsPackages } from '@data/libraries';
+import { getCollection } from 'astro:content';
+import { formatDate } from '@lib/utils';
+import { RPG_PROPS } from '@data/themes';
+import RpgSceneBanner from '@components/RpgSceneBanner.astro';
+
+const recentUpdates = (await getCollection('updates'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 6);
+
+const allHostedDocs = await getCollection('docs');
+
+const vaeljs = products.find((p) => p.slug === 'vaeljs')!;
+const neoKeepass = products.find((p) => p.slug === 'neo-keepass')!;
+const featuredLibraries = libraries.slice(0, 5);
+---
+
+<BaseLayout title="Neotales | Shipped Tools & Published Libraries">
+  <RpgSceneBanner
+    class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8"
+    sprites={[
+      { src: '/brand/sprites/knight.png', size: 'md' },
+      { src: '/brand/sprites/mage.png', size: 'md' },
+      { src: '/brand/sprites/ranger.png', size: 'md' },
+      { src: '/brand/sprites/artificer.png', size: 'md' },
+      { src: '/brand/sprites/paladin.png', size: 'md' },
+      { src: '/brand/sprites/bard.png', size: 'md' },
+      { src: '/brand/sprites/dragon.png', size: 'lg', flip: true },
+    ]}
+  />
+
+  <!-- Asymmetric Two-Column Hero -->
+  <section class="border-b border-border py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div class="rpg-plaque space-y-6 lg:col-span-7">
+          <h1 class="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl leading-[1.12]">
+            Fast, focused tools and libraries for Rust and TypeScript
+          </h1>
+
+          <p class="max-w-2xl text-base leading-relaxed text-muted-foreground">
+            Neotales builds single-binary developer tools and zero-bloat libraries with explicit capability boundaries, no hidden shell evaluation, and cross-runtime portability. Standalone <a href="/products" class="text-moss-link font-medium hover:underline">products</a> link to dedicated sites (<a href="https://vaeljs.com" target="_blank" rel="noopener noreferrer" class="text-vaeljs-jade-deep dark:text-vaeljs-jade font-medium hover:underline">vaeljs.com</a>) or host docs right here (<a href="/products/neo-keepass" class="text-moss-link font-medium hover:underline">/products/neo-keepass</a>); published <a href="/libraries" class="text-moss-link font-medium hover:underline">libraries</a> and their repo-synced guides live together at <a href="/libraries" class="text-moss-link font-medium hover:underline">/libraries</a>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="/products"
+              class="inline-flex items-center rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90"
+            >
+              View shipped products
+            </a>
+            <a
+              href="/libraries"
+              class="inline-flex items-center rounded-md border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+            >
+              Browse libraries &amp; docs
+            </a>
+          </div>
+
+          <!-- Architecture Split -->
+          <div class="grid grid-cols-1 gap-4 pt-3 sm:grid-cols-2">
+            <div class="rpg-subpanel rounded-lg border border-border bg-card p-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-sm font-semibold text-foreground">Shipped products</span>
+                <span class="font-mono text-[11px] text-moss-link">vaeljs.com &amp; /products</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                <strong>VaelJS</strong> (<code>vjs</code> &amp; <code>vjs-lite</code>) and <strong>neo-keepass</strong> (<code>nkp</code>), shipped with prebuilt Linux, macOS, and Windows binaries.
+              </p>
+            </div>
+
+            <div class="rpg-subpanel rounded-lg border border-border bg-card p-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-sm font-semibold text-foreground">Published libraries</span>
+                <span class="font-mono text-[11px] text-moss-link">Hosted at /libraries</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                <strong>13 Rust repositories</strong> (49 crates on <code>crates.io</code>) plus <strong>js-lib</strong> (19 <code>@neotales/*</code> packages on JSR &amp; npm).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Framed Brand Crest & Release Summary -->
+        <div class="lg:col-span-5">
+          <div class="crest-frame rpg-panel rounded-lg border border-border bg-card p-6">
+            <span class="rpg-only rpg-stud -top-[3px] -right-[3px]" aria-hidden="true"></span>
+            <span class="rpg-only rpg-stud -bottom-[3px] -left-[3px]" aria-hidden="true"></span>
+
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <span class="font-mono text-xs text-muted-foreground">neotales/brand</span>
+              <a href="/brand" class="font-mono text-xs text-moss-link hover:underline">Brand assets</a>
+            </div>
+
+            <div class="py-6 flex flex-col items-center justify-center gap-4">
+              <picture>
+                <source data-theme-crest-webp srcset="/brand/neotales-mark-original-transparent.png" type="image/png" />
+                <img
+                  data-theme-crest
+                  src="/brand/neotales-mark-original-transparent.png"
+                  alt="Neotales shield crest"
+                  width="256"
+                  height="256"
+                  class="h-52 w-52 object-contain"
+                />
+              </picture>
+
+              <!-- 8-Bit RPG Decorative Prop Strip (visible ONLY in fantasy-rpg theme) -->
+              <div
+                class="rpg-only flex-wrap items-center justify-center gap-2 pt-1"
+                aria-hidden="true"
+              >
+                {RPG_PROPS.map((prop) => (
+                  <div class="rpg-tile flex h-11 w-11 items-center justify-center p-1">
+                    <img
+                      src={prop.path}
+                      alt=""
+                      width="128"
+                      height="128"
+                      class="rpg-sprite h-9 w-9 object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <dl class="grid grid-cols-2 gap-3 border-t border-border pt-4 font-mono text-xs">
+              <div class="rpg-subpanel rounded border border-border bg-secondary px-3 py-2">
+                <dt class="text-[11px] text-muted-foreground">Shipped products</dt>
+                <dd class="mt-0.5 text-sm font-semibold text-foreground">{products.length}</dd>
+              </div>
+              <div class="rpg-subpanel rounded border border-border bg-secondary px-3 py-2">
+                <dt class="text-[11px] text-muted-foreground">crates.io crates</dt>
+                <dd class="mt-0.5 text-sm font-semibold text-foreground">{allPublishedCrates.length}</dd>
+              </div>
+              <div class="rpg-subpanel rounded border border-border bg-secondary px-3 py-2">
+                <dt class="text-[11px] text-muted-foreground">JSR &amp; npm packages</dt>
+                <dd class="mt-0.5 text-sm font-semibold text-foreground">{allPublishedJsPackages.length}</dd>
+              </div>
+              <div class="rpg-subpanel rounded border border-border bg-secondary px-3 py-2">
+                <dt class="text-[11px] text-muted-foreground">Hosted doc pages</dt>
+                <dd class="mt-0.5 text-sm font-semibold text-foreground">{libraries.length} libraries · {allHostedDocs.length} pages</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shipped Products Section -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="rpg-plaque flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-end">
+      <div class="flex items-center gap-3">
+        <span class="rpg-only rpg-tile h-14 w-12 shrink-0 items-center justify-center p-0.5" aria-hidden="true">
+          <img src="/brand/sprites/paladin.png" alt="" width="240" height="288" class="rpg-sprite h-[52px] w-11 object-contain" />
+        </span>
+        <span class="rpg-only rpg-tile h-14 w-12 shrink-0 items-center justify-center p-0.5" aria-hidden="true">
+          <img src="/brand/sprites/dragon.png" alt="" width="240" height="288" class="rpg-sprite h-[52px] w-11 object-contain" />
+        </span>
+        <div>
+          <h2 class="font-display text-3xl font-semibold text-foreground">Shipped products</h2>
+          <p class="mt-1 text-sm text-muted-foreground">
+            Production binaries and runtimes with releases on GitHub and crates published on crates.io.
+          </p>
+        </div>
+      </div>
+      <a href="/products" class="font-mono text-xs font-medium text-moss-link hover:underline">
+        Compare products &amp; crates
+      </a>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <!-- VaelJS Card (Jade Accent) -->
+      <article class="rpg-panel-emerald lg:col-span-7 flex flex-col justify-between rounded-lg border-2 border-vaeljs-jade-deep/50 dark:border-vaeljs-jade/45 bg-card p-6 sm:p-8">
+        <div>
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-5">
+            <div class="flex items-center gap-4">
+              <picture class="shrink-0">
+                <source srcset={vaeljs.images.secondaryWebp} type="image/webp" />
+                <img
+                  src={vaeljs.images.secondary}
+                  alt="VaelJS mascot"
+                  width="76"
+                  height="88"
+                  class="h-20 w-auto object-contain"
+                />
+              </picture>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display text-2xl font-semibold text-foreground">{vaeljs.name}</h3>
+                  <span class="rounded border border-vaeljs-jade-deep/40 dark:border-vaeljs-jade/40 bg-secondary px-2 py-0.5 font-mono text-xs font-medium text-vaeljs-jade-deep dark:text-vaeljs-jade">
+                    {vaeljs.version}
+                  </span>
+                </div>
+                <p class="mt-1 font-mono text-xs text-muted-foreground">
+                  {vaeljs.cliCommand} · Released {vaeljs.releaseDate} · 24 binaries
+                </p>
+              </div>
+            </div>
+
+            <picture class="hidden sm:block shrink-0">
+              <source srcset={vaeljs.images.primaryWebp} type="image/webp" />
+              <img
+                src={vaeljs.images.primary}
+                alt="VaelJS wordmark"
+                width="140"
+                height="74"
+                class="h-12 w-auto object-contain"
+              />
+            </picture>
+          </div>
+
+          <p class="mt-4 text-sm leading-relaxed text-foreground">{vaeljs.description}</p>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {vaeljs.stack.map((item) => (
+              <span class="rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a
+              href={vaeljs.externalDocsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-md bg-vaeljs-jade-deep dark:bg-vaeljs-jade px-3.5 py-2 font-mono text-xs font-medium text-forest-cream dark:text-forest-canvas transition-colors hover:opacity-90"
+            >
+              vaeljs.com docs
+            </a>
+            <a
+              href={vaeljs.releaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-md border border-border bg-secondary px-3 py-2 font-mono text-xs text-foreground hover:bg-background"
+            >
+              Release {vaeljs.version}
+            </a>
+          </div>
+          <a href="/products#vaeljs" class="font-mono text-xs text-vaeljs-jade-deep dark:text-vaeljs-jade hover:underline">
+            15 crates &amp; details
+          </a>
+        </div>
+      </article>
+
+      <!-- neo-keepass Card -->
+      <article class="rpg-panel lg:col-span-5 flex flex-col justify-between rounded-lg border border-border bg-card p-6 sm:p-8">
+        <div>
+          <div class="flex items-start justify-between gap-3 border-b border-border pb-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-display text-2xl font-semibold text-foreground">{neoKeepass.name}</h3>
+                <span class="rounded border border-border bg-secondary px-2 py-0.5 font-mono text-xs font-medium text-brass-ink">
+                  {neoKeepass.version}
+                </span>
+              </div>
+              <p class="mt-1 font-mono text-xs text-muted-foreground">
+                CLI: {neoKeepass.cliCommand} · Released {neoKeepass.releaseDate} · 23 binaries
+              </p>
+            </div>
+            <span class="rpg-only rpg-tile h-12 w-10 shrink-0 items-center justify-center p-0.5" aria-hidden="true">
+              <img src="/brand/sprites/rogue.png" alt="" width="240" height="288" class="rpg-sprite h-11 w-9 object-contain" />
+            </span>
+          </div>
+
+          <p class="mt-4 text-sm leading-relaxed text-foreground">{neoKeepass.description}</p>
+
+          <ul class="mt-4 space-y-1.5 text-xs text-muted-foreground">
+            {neoKeepass.highlights.slice(0, 3).map((h) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span>
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a
+              href={neoKeepass.externalDocsUrl}
+              class="rounded-md bg-primary px-3.5 py-2 font-mono text-xs font-medium text-primary-foreground transition-colors hover:opacity-90"
+            >
+              {neoKeepass.externalDocsLabel}
+            </a>
+            <a
+              href={neoKeepass.releaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-md border border-border bg-secondary px-3 py-2 font-mono text-xs text-foreground hover:bg-background"
+            >
+              Release {neoKeepass.version}
+            </a>
+          </div>
+          <a href="/products#neo-keepass" class="font-mono text-xs text-moss-link hover:underline">
+            Details
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="rpg-only-block brass-rule mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-hidden="true"></div>
+
+  <!-- Published Libraries Preview -->
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="rpg-plaque flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-end">
+      <div class="flex items-center gap-3">
+        <span class="rpg-only rpg-tile h-14 w-12 shrink-0 items-center justify-center p-0.5" aria-hidden="true">
+          <img src="/brand/sprites/golem.png" alt="" width="240" height="288" class="rpg-sprite h-[52px] w-11 object-contain" />
+        </span>
+        <span class="rpg-only rpg-tile h-14 w-12 shrink-0 items-center justify-center p-0.5" aria-hidden="true">
+          <img src="/brand/sprites/alchemist.png" alt="" width="240" height="288" class="rpg-sprite h-[52px] w-11 object-contain" />
+        </span>
+        <div>
+          <h2 class="font-display text-3xl font-semibold text-foreground">Published libraries</h2>
+          <p class="mt-1 text-sm text-muted-foreground">
+            64 crates on <code>crates.io</code> and 19 <code>@neotales/*</code> packages on JSR and npm. Guides and crate docs live at <a href="/libraries" class="text-moss-link hover:underline">/libraries</a>.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-xs">
+        <a href="/libraries" class="rounded-md border border-border bg-card px-3 py-1.5 text-moss-link hover:bg-secondary">
+          All 14 repos, packages &amp; docs
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {[...featuredLibraries, libraries[libraries.length - 1]].slice(0, 6).map((lib) => (
+        <article class="rpg-panel flex flex-col justify-between rounded-lg border border-border bg-card p-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 font-mono text-xs">
+              <span class="rounded border border-border bg-secondary px-2 py-0.5 text-moss-link">
+                {lib.registry}
+              </span>
+              <span class="text-muted-foreground">{lib.packageCountLabel}</span>
+            </div>
+            <h3 class="mt-3 font-display text-xl font-semibold text-foreground">
+              <a href={lib.docsPath} class="hover:text-moss-link">{lib.name}</a>
+            </h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-muted-foreground">{lib.tagline}</p>
+
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {lib.packages.slice(0, 4).map((pkg) => (
+                <a
+                  href={pkg.cratesIoUrl ?? pkg.jsrUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[11px] text-foreground hover:border-primary"
+                >
+                  {pkg.name}
+                </a>
+              ))}
+              {lib.packages.length > 4 && (
+                <span class="px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                  +{lib.packages.length - 4} more
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between border-t border-border pt-3 text-xs font-mono">
+            <a href={lib.docsPath} class="text-moss-link hover:underline">
+              Docs ({lib.docsPath})
+            </a>
+            <a
+              href={lib.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-muted-foreground hover:text-foreground"
+            >
+              GitHub
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="rpg-only-block brass-rule mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-hidden="true"></div>
+
+  <!-- Recent Shipped Updates -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="rpg-panel rounded-lg border border-border bg-card p-6 sm:p-8">
+      <div class="rpg-plaque flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
+        <div class="flex items-center gap-3">
+          <span class="rpg-only rpg-tile h-14 w-12 shrink-0 items-center justify-center p-0.5" aria-hidden="true">
+            <img src="/brand/sprites/bard.png" alt="" width="240" height="288" class="rpg-sprite h-[52px] w-11 object-contain" />
+          </span>
+          <span class="rpg-only rpg-tile h-14 w-12 shrink-0 items-center justify-center p-1" aria-hidden="true">
+            <img src="/brand/sprites/prop-chest.png" alt="" width="128" height="128" class="rpg-sprite h-10 w-10 object-contain" />
+          </span>
+          <div>
+            <h2 class="font-display text-2xl font-semibold text-foreground sm:text-3xl">
+              Recent shipped releases
+            </h2>
+            <p class="mt-1 text-xs text-muted-foreground">
+              Direct links to GitHub tags, repository commits, and published packages.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+          <a
+            href="/updates/rss.xml"
+            class="rounded-md border border-border bg-secondary px-3 py-1.5 text-destructive hover:bg-background"
+          >
+            Updates RSS
+          </a>
+          <a
+            href="/updates"
+            class="rounded-md border border-border bg-secondary px-3 py-1.5 text-foreground hover:bg-background"
+          >
+            All updates
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-5 divide-y divide-border">
+        {recentUpdates.map((item) => (
+          <article class="py-4 first:pt-0 last:pb-0 flex flex-col justify-between gap-3 md:flex-row md:items-center">
+            <div class="space-y-1 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                <time datetime={item.data.pubDate.toISOString()} class="text-muted-foreground">
+                  {formatDate(item.data.pubDate)}
+                </time>
+                <span class="rounded border border-border bg-secondary px-2 py-0.5 text-moss-link">
+                  {item.data.target}
+                </span>
+                {item.data.version && (
+                  <span class="text-brass-ink">{item.data.version}</span>
+                )}
+              </div>
+              <h3 class="font-display text-lg font-medium text-foreground">
+                <a href={`/updates/${item.slug}`} class="hover:text-moss-link">{item.data.title}</a>
+              </h3>
+              <p class="text-xs text-muted-foreground">{item.data.description}</p>
+            </div>
+
+            <div class="flex shrink-0 items-center gap-2.5 font-mono text-xs">
+              <a
+                href={item.data.changeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md border border-border bg-secondary px-3 py-1.5 text-foreground hover:bg-background"
+              >
+                Release / repo
+              </a>
+              <a
+                href={`/updates/${item.slug}`}
+                class="rounded-md border border-border bg-card px-3 py-1.5 text-moss-link hover:bg-secondary"
+              >
+                Notes
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

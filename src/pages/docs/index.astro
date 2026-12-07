@@ -1,0 +1,19 @@
+---
+const target = '/libraries';
+const canonical = 'https://neotales.dev/libraries';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <title>Redirecting to Libraries &amp; Documentation | Neotales</title>
+  </head>
+  <body>
+    <p>
+      Library documentation has moved to <a href={target}>{target}</a>.
+    </p>
+  </body>
+</html>

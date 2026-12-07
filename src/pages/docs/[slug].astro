@@ -1,0 +1,36 @@
+---
+import { libraries } from '@data/libraries';
+
+export function getStaticPaths() {
+  return libraries.map((lib) => ({
+    params: { slug: lib.docSlug },
+    props: {
+      target: lib.docsPath,
+      name: lib.name,
+    },
+  }));
+}
+
+interface Props {
+  target: string;
+  name: string;
+}
+
+const { target, name } = Astro.props;
+const canonical = `https://neotales.dev${target}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <title>Redirecting to {name} Docs | Neotales</title>
+  </head>
+  <body>
+    <p>
+      Documentation for {name} has moved to <a href={target}>{target}</a>.
+    </p>
+  </body>
+</html>

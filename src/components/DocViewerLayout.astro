@@ -1,0 +1,207 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '@lib/utils';
+
+export interface SidebarLink {
+  href: string;
+  label: string;
+  badge?: string;
+  active?: boolean;
+}
+
+export interface SidebarSection {
+  title: string;
+  links: SidebarLink[];
+  scrollable?: boolean;
+}
+
+interface Props {
+  doc: CollectionEntry<'docs'>;
+  breadcrumbRootLabel: string;
+  breadcrumbRootHref: string;
+  backLinkLabel: string;
+  backLinkHref: string;
+  sidebarTitle: string;
+  sidebarSections: SidebarSection[];
+}
+
+const {
+  doc,
+  breadcrumbRootLabel,
+  breadcrumbRootHref,
+  backLinkLabel,
+  backLinkHref,
+  sidebarTitle,
+  sidebarSections,
+} = Astro.props;
+
+const isRootOverview = doc.slug === doc.data.librarySlug;
+const pageTitle =
+  doc.data.title.toLowerCase() === doc.data.library.toLowerCase()
+    ? `${doc.data.title} Docs`
+    : `${doc.data.title} | ${doc.data.library}`;
+const entityHref = `${doc.data.routeBase}/${doc.data.librarySlug}`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={doc.data.description}
+  type="article"
+  pubDate={doc.data.pubDate}
+  updatedDate={doc.data.updatedDate}
+>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <!-- Sidebar Navigation -->
+      <aside class="lg:col-span-3 min-w-0">
+        <div class="rpg-panel sticky top-24 rounded-lg border border-border bg-card p-5 space-y-5">
+          <div class="flex items-center justify-between gap-2 border-b border-border pb-3">
+            <div class="min-w-0">
+              <div class="font-mono text-[11px] text-muted-foreground">{breadcrumbRootLabel}</div>
+              <h2 class="rpg-hud-heading truncate font-display text-base font-semibold text-foreground">
+                {sidebarTitle}
+              </h2>
+            </div>
+            <div class="rpg-only items-center gap-1.5 shrink-0" aria-hidden="true">
+              <span class="rpg-tile flex h-11 w-9 items-center justify-center p-0.5">
+                <img src="/brand/sprites/scribe.png" alt="" width="240" height="288" class="rpg-sprite h-10 w-8 object-contain" />
+              </span>
+              <span class="rpg-tile flex h-11 w-9 items-center justify-center p-1">
+                <img src="/brand/sprites/prop-scroll.png" alt="" width="128" height="128" class="rpg-sprite h-7 w-7 object-contain" />
+              </span>
+            </div>
+          </div>
+
+          {sidebarSections.map((section) => (
+            <div>
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                {section.title}
+              </div>
+              <nav
+                aria-label={section.title}
+                class={`mt-2 flex flex-col gap-1 ${
+                  section.scrollable ? 'max-h-64 overflow-y-auto pr-1' : ''
+                }`}
+              >
+                {section.links.map((item) => (
+                  <a
+                    href={item.href}
+                    aria-current={item.active ? 'page' : undefined}
+                    class={`flex items-center justify-between gap-2 rounded px-2.5 py-1.5 text-xs transition-colors ${
+                      item.active
+                        ? 'bg-primary text-primary-foreground font-medium'
+                        : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                    }`}
+                  >
+                    <span class="truncate">{item.label}</span>
+                    {item.badge && (
+                      <span
+                        class={`shrink-0 font-mono text-[10px] ${
+                          item.active ? 'text-primary-foreground/90' : 'text-muted-foreground'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          ))}
+
+          <slot name="sidebar-extra" />
+        </div>
+      </aside>
+
+      <!-- Main Article -->
+      <article class="rpg-panel lg:col-span-9 min-w-0 rounded-lg border border-border bg-card p-6 sm:p-10" data-pagefind-body>
+        <div class="border-b border-border pb-6">
+          <nav aria-label="Breadcrumb" class="mb-3 flex flex-wrap items-center gap-1.5 font-mono text-xs text-muted-foreground">
+            <a href={breadcrumbRootHref} class="text-moss-link hover:underline">
+              {breadcrumbRootLabel}
+            </a>
+            <span aria-hidden="true">/</span>
+            {isRootOverview ? (
+              <span class="text-foreground font-medium">{doc.data.library}</span>
+            ) : (
+              <>
+                <a href={entityHref} class="text-moss-link hover:underline">
+                  {doc.data.library}
+                </a>
+                <span aria-hidden="true">/</span>
+                <span class="truncate text-foreground">{doc.data.title}</span>
+              </>
+            )}
+          </nav>
+
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span class="rounded border border-border bg-secondary px-2 py-0.5 text-moss-link">
+                {doc.data.language}
+              </span>
+              {doc.data.packageRegistry && (
+                <span class="rounded border border-border px-2 py-0.5 text-foreground">
+                  {doc.data.packageRegistry}
+                  {doc.data.packageName ? `: ${doc.data.packageName}` : ''}
+                </span>
+              )}
+              <span class="text-brass-ink">v{doc.data.version}</span>
+              <span class="rounded border border-border bg-secondary px-2 py-0.5 text-muted-foreground">
+                {doc.data.sourcePath}
+              </span>
+              {doc.data.updatedDate && (
+                <span class="text-muted-foreground">· Updated {formatDate(doc.data.updatedDate)}</span>
+              )}
+            </div>
+            <span class="rpg-only rpg-tile h-14 w-12 shrink-0 items-center justify-center p-0.5" aria-hidden="true">
+              <img src="/brand/sprites/owl.png" alt="" width="240" height="288" class="rpg-sprite h-[52px] w-11 object-contain" />
+            </span>
+          </div>
+
+          <h1 class="mt-3 font-display text-3xl font-semibold text-foreground sm:text-4xl">
+            {doc.data.title}
+          </h1>
+          <p class="mt-2 text-sm text-muted-foreground">{doc.data.description}</p>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3 font-mono text-xs">
+            <a
+              href={doc.data.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-md border border-border bg-secondary px-3 py-1.5 text-foreground hover:bg-background"
+            >
+              View source on GitHub
+            </a>
+            {doc.data.repoUrl && (
+              <a
+                href={doc.data.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md border border-border bg-card px-3 py-1.5 text-muted-foreground hover:text-foreground"
+              >
+                {doc.data.repoUrl.replace('https://', '')}
+              </a>
+            )}
+            <a href={backLinkHref} class="text-moss-link hover:underline">
+              {backLinkLabel}
+            </a>
+          </div>
+        </div>
+
+        <div class="doc-prose prose prose-stone dark:prose-invert mt-8 max-w-none prose-headings:font-display prose-headings:font-semibold prose-headings:text-foreground prose-strong:text-foreground prose-th:text-foreground prose-blockquote:text-foreground prose-a:text-moss-link prose-code:text-foreground prose-pre:bg-secondary prose-pre:border prose-pre:border-border">
+          <slot />
+        </div>
+      </article>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .doc-prose :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+</style>

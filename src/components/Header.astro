@@ -1,0 +1,153 @@
+---
+import Logo from '@components/brand/Logo.astro';
+import ThemeSelect from '@components/ThemeSelect.astro';
+
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  {
+    href: '/products',
+    label: 'Products',
+    match: (p: string) => p.startsWith('/products'),
+  },
+  {
+    href: '/libraries',
+    label: 'Libraries',
+    match: (p: string) => p.startsWith('/libraries') || p.startsWith('/docs'),
+  },
+  {
+    href: '/brand',
+    label: 'Brand',
+    match: (p: string) => p.startsWith('/brand'),
+  },
+  {
+    href: '/updates',
+    label: 'Updates',
+    match: (p: string) => p.startsWith('/updates'),
+  },
+];
+---
+
+<header class="rpg-header sticky top-0 z-50 w-full border-b border-border bg-background">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a
+      href="/"
+      class="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    >
+      <Logo size="md" showSubtitle={true} />
+    </a>
+
+    <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
+      {navLinks.map((link) => {
+        const active = link.match(pathname);
+        return (
+          <a
+            href={link.href}
+            aria-current={active ? 'page' : undefined}
+            class={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+              active
+                ? 'bg-secondary text-foreground border border-border'
+                : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="/search"
+        class="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        aria-label="Search products, packages, docs, and updates"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <span class="hidden sm:inline">Search</span>
+      </a>
+
+      <a
+        href="/rss.xml"
+        class="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 font-mono text-xs font-medium text-destructive transition-colors hover:bg-secondary"
+        title="Subscribe to Neotales Master RSS Feed"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5">
+          <path d="M4 11a9 9 0 0 1 9 9" />
+          <path d="M4 4a16 16 0 0 1 16 16" />
+          <circle cx="5" cy="19" r="1" />
+        </svg>
+        <span class="hidden sm:inline">RSS</span>
+      </a>
+
+      <ThemeSelect class="hidden sm:inline-flex" />
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-foreground hover:bg-secondary"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav-drawer"
+    class="hidden lg:hidden border-t border-border bg-background px-4 py-3"
+  >
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+      {navLinks.map((link) => {
+        const active = link.match(pathname);
+        return (
+          <a
+            href={link.href}
+            aria-current={active ? 'page' : undefined}
+            class={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+              active
+                ? 'bg-secondary text-foreground font-semibold'
+                : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+      <div class="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+        <div class="flex items-center gap-3">
+          <a href="/rss.xml" class="px-3 py-1.5 font-mono text-xs text-moss-link hover:underline">
+            Master RSS (/rss.xml)
+          </a>
+          <a href="/updates/rss.xml" class="px-3 py-1.5 font-mono text-xs text-destructive hover:underline">
+            Updates RSS (/updates/rss.xml)
+          </a>
+        </div>
+        <div>
+          <ThemeSelect />
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const btn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', () => {
+          const isHidden = drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+    })();
+  </script>
+</header>
