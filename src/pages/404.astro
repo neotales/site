@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import RpgSceneBanner from '@components/RpgSceneBanner.astro';
+---
+
+<BaseLayout
+  title="404 — Page Not Found"
+  description="The requested page could not be found on neotales.dev."
+>
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
+    <RpgSceneBanner
+      compact
+      sprites={[
+        { src: '/brand/sprites/owl.png', size: 'md' },
+        { src: '/brand/sprites/prop-signpost.png', size: 'prop' },
+        { src: '/brand/sprites/ranger.png', size: 'md', flip: true },
+      ]}
+    />
+
+    <section class="rpg-panel rounded-lg border border-border bg-card p-8 sm:p-10">
+      <div class="rpg-plaque space-y-4">
+        <p class="font-mono text-xs uppercase tracking-wider text-moss-link">
+          Error 404 · Route not found
+        </p>
+        <h1 class="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          Nothing lives at this path
+        </h1>
+        <p class="max-w-2xl text-base leading-relaxed text-muted-foreground">
+          The page you requested may have moved, been renamed, or never existed. Jump back to the main portal or search across shipped products, libraries, crates, packages, and updates.
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90"
+        >
+          Back to home
+        </a>
+        <a
+          href="/products"
+          class="inline-flex items-center rounded-md border border-border bg-secondary px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary"
+        >
+          Products
+        </a>
+        <a
+          href="/libraries"
+          class="inline-flex items-center rounded-md border border-border bg-secondary px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary"
+        >
+          Libraries
+        </a>
+        <a
+          href="/updates"
+          class="inline-flex items-center rounded-md border border-border bg-secondary px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary"
+        >
+          Updates
+        </a>
+        <a
+          href="/search"
+          class="inline-flex items-center rounded-md border border-border bg-card px-5 py-2.5 text-sm font-medium text-moss-link transition-colors hover:border-primary"
+        >
+          Search
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

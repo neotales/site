@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://neotales.dev/sitemap-index.xml
