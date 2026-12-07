@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { products } from '@data/products';
+import { THEMES, DEFAULT_THEME_ID } from '@data/themes';
 import RpgSceneBanner from '@components/RpgSceneBanner.astro';
 import { getCollection } from 'astro:content';
 
+const defaultTheme = THEMES.find((t) => t.id === DEFAULT_THEME_ID) ?? THEMES[0];
 const vaeljs = products.find((p) => p.slug === 'vaeljs')!;
 const neoKeepass = products.find((p) => p.slug === 'neo-keepass')!;
 
@@ -197,12 +199,12 @@ const nkpRefDocs = nkpDocs.filter((d) => d.data.sourcePath.startsWith('docs/refe
           <picture class="flex justify-center">
             <source
               data-theme-crest-webp
-              srcset={neoKeepass.images.primaryWebp ?? neoKeepass.images.primary}
-              type={neoKeepass.images.primaryWebp ? 'image/webp' : 'image/png'}
+              srcset={defaultTheme.crestWebp ?? defaultTheme.crestPng}
+              type={defaultTheme.crestWebp ? 'image/webp' : 'image/png'}
             />
             <img
               data-theme-crest
-              src={neoKeepass.images.primary}
+              src={defaultTheme.crestPng}
               alt={neoKeepass.images.alt}
               width="200"
               height="200"

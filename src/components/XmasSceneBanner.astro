@@ -1,0 +1,60 @@
+---
+import XmasLights from '@components/XmasLights.astro';
+
+interface Props {
+  compact?: boolean;
+  showLights?: boolean;
+  class?: string;
+}
+
+const {
+  compact = false,
+  showLights = false,
+  class: className = '',
+} = Astro.props;
+---
+
+<div class={`xmas-only-block ${className}`} aria-hidden="true">
+  <div class="xmas-scene-frame relative overflow-hidden rounded-lg border-2 border-[#B88A32] bg-[#0B1310]">
+    {showLights && (
+      <XmasLights compact class="absolute inset-x-0 top-0 z-10" />
+    )}
+
+    <picture>
+      <source srcset="/brand/xmas/scene-winter-night.webp" type="image/webp" />
+      <img
+        src="/brand/xmas/scene-winter-night.png"
+        alt=""
+        width="1440"
+        height="420"
+        class={`block w-full object-cover object-bottom ${
+          compact ? 'h-[184px] sm:h-[220px]' : 'h-[260px] sm:h-[320px]'
+        }`}
+      />
+    </picture>
+
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-center gap-6 px-4 pb-1.5 sm:gap-14 sm:px-10 sm:pb-2.5">
+      <img
+        src="/brand/xmas/reindeer.png"
+        alt=""
+        width="240"
+        height="240"
+        class="h-20 w-20 shrink-0 object-contain object-bottom sm:h-28 sm:w-28"
+      />
+      <img
+        src="/brand/xmas/santa.png"
+        alt=""
+        width="192"
+        height="224"
+        class="h-[52px] w-11 shrink-0 object-contain object-bottom sm:h-[66px] sm:w-14"
+      />
+      <img
+        src="/brand/xmas/reindeer.png"
+        alt=""
+        width="240"
+        height="240"
+        class="h-20 w-20 shrink-0 -scale-x-100 object-contain object-bottom sm:h-28 sm:w-28"
+      />
+    </div>
+  </div>
+</div>

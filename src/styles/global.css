@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  /* 1. Amethyst Clean (purple-clean, default) */
+  /* 1. Amethyst Clean (purple-clean) */
   :root,
   .dark,
   :root.dark,
@@ -226,6 +226,38 @@
     --terracotta: #E67D65;
     --radius: 0px;
   }
+
+  /* 8. Christmas (xmas, current seasonal default) — Winter Pine & Holiday Lights, Strictly Zero Cyan & Zero Blur */
+  :root[data-nt-theme="xmas"] {
+    color-scheme: dark;
+    --background: 154 27% 6%;        /* #0B1310 */
+    --foreground: 44 42% 95%;        /* #F7F4EC */
+    --card: 152 24% 9%;              /* #111C17 */
+    --card-foreground: 44 42% 95%;
+    --popover: 152 24% 9%;           /* #111C17 */
+    --popover-foreground: 44 42% 95%;
+    --primary: 355 64% 44%;          /* #B82834 */
+    --primary-foreground: 40 100% 99%; /* #FFFDF9 */
+    --secondary: 153 24% 13%;        /* #192922 */
+    --secondary-foreground: 44 42% 95%;
+    --muted: 153 24% 13%;
+    --muted-foreground: 134 10% 74%; /* #B5C4B8 */
+    --accent: 355 44% 17%;           /* #3E181C */
+    --accent-foreground: 43 85% 84%; /* #F9E5B2 */
+    --destructive: 4 74% 66%;        /* #E87168 */
+    --destructive-foreground: 154 27% 6%;
+    --border: 150 21% 22%;           /* #2C4438 */
+    --border-subtle: 151 22% 17%;
+    --input: 150 20% 42%;
+    --ring: 43 84% 70%;              /* #F2CE74 */
+    --link-ink: #56D47E;
+    --moss-link: var(--link-ink);
+    --brass: #D6A844;
+    --brass-ink: #F2CE74;
+    --brass-rule: #D6A844;
+    --terracotta: #E86F66;
+    --radius: 0.5rem;
+  }
 }
 
 @layer base {
@@ -310,10 +342,13 @@
   }
 }
 
-/* RPG-only elements are hidden cleanly in all other 6 themes */
+/* RPG-only & Christmas-only elements are hidden cleanly in all other themes */
 .rpg-only,
 .rpg-only-block,
-.rpg-only-grid {
+.rpg-only-grid,
+.xmas-only,
+.xmas-only-block,
+.xmas-only-grid {
   display: none;
 }
 
@@ -664,4 +699,127 @@ html.dark .astro-code span {
   border-right: 1px solid #5C431B;
   border-bottom: 1px solid #5C431B;
   padding: 0.75rem 1rem;
+}
+
+/* ============================================================================
+   Christmas Theme (strictly scoped to :root[data-nt-theme="xmas"] ONLY)
+   Zero blur, zero cyan, dark spruce chrome, forged gold hairlines, snow cap & bulbs
+   ============================================================================ */
+
+:root[data-nt-theme="xmas"] .xmas-only {
+  display: flex;
+}
+:root[data-nt-theme="xmas"] .xmas-only-block {
+  display: block;
+}
+:root[data-nt-theme="xmas"] .xmas-only-grid {
+  display: grid;
+}
+
+:root[data-nt-theme="xmas"] .rpg-header {
+  background-color: #0E1914;
+  border-bottom: 2px solid #B88A32;
+  box-shadow: inset 0 -1px 0 0 #2D4539;
+}
+
+:root[data-nt-theme="xmas"] .rpg-header #mobile-nav-drawer {
+  background-color: #121D18;
+  border-top: 1px solid #B88A32;
+}
+
+:root[data-nt-theme="xmas"] .rpg-header nav[aria-label="Main navigation"] a[aria-current="page"],
+:root[data-nt-theme="xmas"] .rpg-header #mobile-nav-drawer a[aria-current="page"] {
+  background-color: #B82935;
+  border: 1px solid #F2CE74;
+  color: #FFFDF9;
+  box-shadow: inset 0 1px 0 0 rgba(255, 253, 249, 0.25);
+}
+
+:root[data-nt-theme="xmas"] .rpg-footer {
+  background-color: #0E1914;
+  border-top: 2px solid #B88A32;
+  box-shadow: inset 0 1px 0 0 #2D4539;
+}
+
+:root[data-nt-theme="xmas"] .xmas-card,
+:root[data-nt-theme="xmas"] .rpg-panel,
+:root[data-nt-theme="xmas"] .rpg-panel-emerald,
+:root[data-nt-theme="xmas"] .rpg-subpanel {
+  box-shadow: inset 0 2px 0 0 rgba(247, 244, 236, 0.14);
+}
+
+:root[data-nt-theme="xmas"] .xmas-scene-frame {
+  border-color: #B88A32;
+  box-shadow: inset 0 2px 0 0 rgba(247, 244, 236, 0.14), 0 4px 0 0 #050907;
+}
+
+@keyframes xmas-bulb-twinkle {
+  0%, 100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.96;
+  }
+  50% {
+    opacity: 0.62;
+  }
+  75% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes xmas-bulb-core-twinkle {
+  0%, 100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+:root[data-nt-theme="xmas"] .xmas-bulb {
+  animation: xmas-bulb-twinkle 2.4s steps(2, end) infinite;
+}
+
+:root[data-nt-theme="xmas"] .xmas-bulb-core {
+  animation: xmas-bulb-core-twinkle 2.4s steps(2, end) infinite;
+}
+
+:root[data-nt-theme="xmas"] .xmas-bulb-phase-0,
+:root[data-nt-theme="xmas"] .xmas-bulb-phase-0 .xmas-bulb-core {
+  animation-delay: 0s;
+}
+
+:root[data-nt-theme="xmas"] .xmas-bulb-phase-1,
+:root[data-nt-theme="xmas"] .xmas-bulb-phase-1 .xmas-bulb-core {
+  animation-delay: 0.6s;
+}
+
+:root[data-nt-theme="xmas"] .xmas-bulb-phase-2,
+:root[data-nt-theme="xmas"] .xmas-bulb-phase-2 .xmas-bulb-core {
+  animation-delay: 1.2s;
+}
+
+:root[data-nt-theme="xmas"] .xmas-bulb-phase-3,
+:root[data-nt-theme="xmas"] .xmas-bulb-phase-3 .xmas-bulb-core {
+  animation-delay: 1.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-nt-theme="xmas"] .xmas-bulb,
+  :root[data-nt-theme="xmas"] .xmas-bulb-core,
+  :root[data-nt-theme="xmas"] .xmas-bulb-phase-0,
+  :root[data-nt-theme="xmas"] .xmas-bulb-phase-1,
+  :root[data-nt-theme="xmas"] .xmas-bulb-phase-2,
+  :root[data-nt-theme="xmas"] .xmas-bulb-phase-3 {
+    animation: none !important;
+  }
+
+  :root[data-nt-theme="xmas"] .xmas-bulb,
+  :root[data-nt-theme="xmas"] .xmas-bulb-phase-0,
+  :root[data-nt-theme="xmas"] .xmas-bulb-phase-1,
+  :root[data-nt-theme="xmas"] .xmas-bulb-phase-2,
+  :root[data-nt-theme="xmas"] .xmas-bulb-phase-3 {
+    opacity: 1 !important;
+  }
 }

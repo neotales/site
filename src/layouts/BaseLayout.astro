@@ -14,6 +14,7 @@ import '@fontsource/silkscreen/700.css';
 import '@styles/global.css';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
+import XmasSnow from '@components/XmasSnow.astro';
 
 interface Props {
   title: string;
@@ -40,7 +41,7 @@ const ogImageURL = new URL(image, Astro.site ?? 'https://neotales.dev').toString
 ---
 
 <!doctype html>
-<html lang="en" class="dark" data-nt-theme="purple-clean">
+<html lang="en" class="dark" data-nt-theme="xmas">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -50,7 +51,7 @@ const ogImageURL = new URL(image, Astro.site ?? 'https://neotales.dev').toString
       (() => {
         const STORAGE_KEY = 'neotales-theme-v2';
         const LEGACY_KEY = 'neotales-theme';
-        const DEFAULT_THEME = 'purple-clean';
+        const DEFAULT_THEME = 'xmas';
         const LIGHT_THEMES = { 'parchment-light': true, 'purple-light': true };
         const CRESTS = {
           'purple-clean': {
@@ -84,6 +85,11 @@ const ogImageURL = new URL(image, Astro.site ?? 'https://neotales.dev').toString
             sm: '/brand/neotales-mark-cobalt-256.png',
           },
           'fantasy-rpg': {
+            png: '/brand/neotales-mark-forest-256.png',
+            webp: '/brand/neotales-mark-forest-256.webp',
+            sm: '/brand/neotales-mark-forest-64.png',
+          },
+          'xmas': {
             png: '/brand/neotales-mark-forest-256.png',
             webp: '/brand/neotales-mark-forest-256.webp',
             sm: '/brand/neotales-mark-forest-64.png',
@@ -209,6 +215,7 @@ const ogImageURL = new URL(image, Astro.site ?? 'https://neotales.dev').toString
     </main>
 
     <Footer />
+    <XmasSnow />
     <script is:inline>
       (() => {
         if (typeof window.__neotalesSyncCrests === 'function') {
@@ -222,9 +229,10 @@ const ogImageURL = new URL(image, Astro.site ?? 'https://neotales.dev').toString
           'ember-forge': '#F28D49',
           'cobalt-archive': '#7BA7FA',
           'fantasy-rpg': '#D1A13D',
+          'xmas': '#D43642',
         };
-        const active = document.documentElement.getAttribute('data-nt-theme') || 'purple-clean';
-        const resolved = Object.prototype.hasOwnProperty.call(SWATCHES, active) ? active : 'purple-clean';
+        const active = document.documentElement.getAttribute('data-nt-theme') || 'xmas';
+        const resolved = Object.prototype.hasOwnProperty.call(SWATCHES, active) ? active : 'xmas';
         for (const select of document.querySelectorAll('select[data-theme-select]')) {
           if (select.value !== resolved) {
             select.value = resolved;

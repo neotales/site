@@ -1,5 +1,6 @@
 ---
 import { cn } from '@lib/utils';
+import { THEMES, DEFAULT_THEME_ID } from '@data/themes';
 
 interface Props {
   showSubtitle?: boolean;
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { showSubtitle = false, size = 'md', class: className = '' } = Astro.props;
+const defaultTheme = THEMES.find((t) => t.id === DEFAULT_THEME_ID) ?? THEMES[0];
 
 const sizeConfig = {
   sm: {
@@ -40,7 +42,7 @@ const sizeConfig = {
     aria-hidden="true"
   >
     <img
-      src="/brand/neotales-mark-original-transparent.png"
+      src={defaultTheme.crestSmallPng}
       data-theme-crest="sm"
       alt="Neotales emblem"
       width="64"

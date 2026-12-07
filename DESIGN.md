@@ -6,16 +6,16 @@ This visual system follows the anti-slop discipline of [`heydamir/unslop`](https
 
 1. **Shipped-Only Honesty:** Every product, crate, package, version, and update on the site corresponds to published releases on GitHub, `crates.io`, `jsr.io`, or `npmjs.com`.
 2. **Zero Blur & Zero Slop:** No `blur-*`, `backdrop-blur*`, `drop-shadow`, radial glow blobs, `animate-pulse`, `hover:scale`, `hover:-translate-y`, `transition-all`, or `bg-clip-text text-transparent`. Depth comes from solid surface stepping, crisp 1px borders, and 0px-blur bevels.
-3. **Zero Cyan & WCAG 2.1 AA+ Contrast:** Cyan (`#06b6d4`, `#00ffff`, `#22d3ee`, etc.) is prohibited across all seven themes, marks, badges, and UI surfaces. Every primary button fill and link color meets WCAG 2.1 AA+ contrast against its surfaces.
+3. **Zero Cyan & WCAG 2.1 AA+ Contrast:** Cyan (`#06b6d4`, `#00ffff`, `#22d3ee`, etc.) is prohibited across all eight themes, marks, badges, and UI surfaces. Every primary button fill and link color meets WCAG 2.1 AA+ contrast against its surfaces.
 4. **Imagery vs. Technical Prose:** Keep the fantasy aesthetic strictly in visual artwork (crests, mascots, RPG window chrome, pixel scenes, and 8-bit sprites) while keeping product copy and technical docs direct, concrete, and focused on what the software does.
 
 ## Multi-Theme System (`data-nt-theme`)
 
-Theme selection is managed by `<neotales-theme-select>` (`src/components/ThemeSelect.astro`), persisted in `localStorage` under `neotales-theme-v2` (migrating legacy `neotales-theme` `light`/`dark` values to `purple-light`/`purple-clean`), and applied before first paint in `src/layouts/BaseLayout.astro`.
+Theme selection is managed by `<neotales-theme-select>` (`src/components/ThemeSelect.astro`), persisted in `localStorage` under `neotales-theme-v2` (defaulting to `xmas` / Christmas for fresh visitors while migrating legacy `neotales-theme` `light`/`dark` values to `purple-light`/`purple-clean`), and applied before first paint in `src/layouts/BaseLayout.astro`.
 
 All dark themes toggle `.dark` on `<html>`; `purple-light` and `parchment-light` remove `.dark` and add `.light` so Shiki switches cleanly to `github-light-default`.
 
-### 1. Amethyst Clean (`purple-clean`, Default)
+### 1. Amethyst Clean (`purple-clean`)
 
 Clean, disciplined purple dark theme honoring the canonical violet crest without neon bloom or gradient text.
 
@@ -133,7 +133,28 @@ Full CSS Zen Garden HD-2D RPG skin with a fixed twilight valley overworld biome 
 - **Pixel filigree dividers (`.brass-rule`, `.prose hr`):** Centered `divider-filigree.png` strip at 24px height with `image-rendering: pixelated` (kept pixelated strictly on 9-slice borders and `divider-filigree.png`).
 - **HD-2D typography:** Classical `Newsreader` serif (`600` weight, `-0.01em` tracking, `#FAF2DF`) on headings (`h1`–`h4`, `.rpg-hud-heading`, header wordmark) with crisp 0-blur `0 2px 0 #090612, 1px 1px 0 #090612` drop shadow; `Silkscreen` on compact HUD nav tabs, buttons, table `th`, and `<neotales-theme-select>`. Prose and code stay `IBM Plex Sans` + `JetBrains Mono`.
 - **Code blocks & terminals:** Recessed `#100D1B` background with double-bevel `#9E752B` border and 0-blur shadow.
-- **HD-2D Scenes & Sprites (`.rpg-only`, `.rpg-only-block`):** Hidden in all other 6 themes; displayed exclusively in `fantasy-rpg` across every page (`RpgSceneBanner` with `scene-overworld-hero.webp` at `1440×540` / `scene-camp-footer.webp` at `1440×420`, `240×288` character PNGs and `128×128` prop PNGs in portrait tiles with `image-rendering: auto`, and the nocturnal `scene-camp-footer.webp` strip atop the oak footer).
+- **HD-2D Scenes & Sprites (`.rpg-only`, `.rpg-only-block`):** Hidden in all other 7 themes; displayed exclusively in `fantasy-rpg` across every page (`RpgSceneBanner` with `scene-overworld-hero.webp` at `1440×540` / `scene-camp-footer.webp` at `1440×420`, `240×288` character PNGs and `128×128` prop PNGs in portrait tiles with `image-rendering: auto`, and the nocturnal `scene-camp-footer.webp` strip atop the oak footer).
+
+### 8. Christmas (`xmas`, Current Seasonal Default)
+
+Winter pine dark theme with draped C9 Christmas string lights (`XmasLights.astro`), ambient and cursor-following canvas snowfall (`XmasSnow.astro`), dark spruce header/footer chrome with forged-gold borders (`#B88A32`), crisp snow-cap top inset hairlines (`inset 0 2px 0 0 rgba(247, 244, 236, 0.14)`), and HD-2D reindeer (`240×240`), small Santa (`192×224`), and starry cabin diorama (`1440×420` WebP + PNG) assets in `public/brand/xmas/`.
+
+- **Active crest:** `/brand/neotales-mark-forest-256.png` (`.webp`)
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| Canvas / Card / Secondary | `#0B1310` / `#121D18` / `#192922` | `154 27% 6%` / `152 24% 9%` / `153 24% 13%` |
+| Border (`--border`) | `#2D4539` | `150 21% 22%` |
+| Primary (`--primary`) | `#B82935` | Holly crimson paired with `#FFFDF9` (`--primary-foreground`) |
+| Link Ink (`--link-ink` / `--moss-link`) | `#56D47E` | Pine-emerald link ink |
+| Forged Gold (`--brass` / `--brass-ink`) | `#D6A844` / `#F2CE74` | Forged gold accents and header/footer rules |
+| Destructive (`--destructive`) | `#E86F66` | Paired with `#0B1310` |
+| Ink Ramp | `#F7F4EC` / `#B5C4B8` | Primary and muted text |
+
+#### Christmas Chrome & Motion Rules (`:root[data-nt-theme="xmas"]`)
+- **Strict theme isolation (`.xmas-only`, `.xmas-only-block`, `.xmas-only-grid`):** Hidden (`display: none`) in all other 7 themes. `XmasSnow` stops its `requestAnimationFrame` loop, clears the canvas, purges trail particles, and removes `pointermove` listeners whenever another theme is active.
+- **Zero blur & zero cyan:** Bulb colors (`#E53E49`, `#F5C84C`, `#3CD470`, `#F28D42`, `#4E82F5` royal sapphire hue 220°, `#FFF3CF`), SVG specular dots, and canvas snowflakes use crisp solid shapes and stepped opacity keyframes (`xmas-bulb-twinkle`) with zero `blur`, `drop-shadow`, or `feGaussianBlur`.
+- **Reduced motion (`prefers-reduced-motion: reduce`):** String lights remain steadily lit without animation and `XmasSnow` renders a single static scattered snow frame with zero `requestAnimationFrame` loop and zero pointer-trail spawning.
 
 ### Product Exception: VaelJS
 

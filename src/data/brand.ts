@@ -33,14 +33,14 @@ export interface BrandAssetItem {
 export const colorTokens: ColorToken[] = [
   {
     name: 'Amethyst Clean Canvas',
-    role: 'Default dark-mode page background',
+    role: 'Amethyst dark-mode page background',
     hex: '#100E14',
     mode: 'Dark (Amethyst Clean)',
     cssVar: '--background (purple-clean)',
   },
   {
     name: 'Amethyst Primary',
-    role: 'Default dark primary button fill paired with #F7F5FC (6.14:1)',
+    role: 'Amethyst dark primary button fill paired with #F7F5FC (6.14:1)',
     hex: '#6D44B8',
     mode: 'Dark (Amethyst Clean)',
     cssVar: '--primary (purple-clean)',

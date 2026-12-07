@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import RpgSceneBanner from '@components/RpgSceneBanner.astro';
+import XmasSceneBanner from '@components/XmasSceneBanner.astro';
 import { colorTokens, brandAssets, forestMarkSizes, rpgChromeAssets } from '@data/brand';
-import { THEMES, RPG_SPRITES, RPG_PROPS } from '@data/themes';
+import { THEMES, RPG_SPRITES, RPG_PROPS, XMAS_ASSETS } from '@data/themes';
 ---
 
 <BaseLayout
-  title="Brand & Design System | Seven Themes, Derived Marks & 8-Bit RPG Assets"
-  description="Neotales brand assets, canonical github.com/neotales/brand marks, seven zero-blur WCAG 2.1 AA+ themes, theme-matched crest exports, and 8-bit RPG pixel sprites, props, 9-slice frames, and scenes."
+  title="Brand & Design System | Eight Themes, Derived Marks & Holiday / 8-Bit RPG Assets"
+  description="Neotales brand assets, canonical github.com/neotales/brand marks, eight zero-blur WCAG 2.1 AA+ themes, theme-matched crest exports, Christmas winter night artwork, and 8-bit RPG pixel sprites, props, 9-slice frames, and scenes."
 >
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-14">
     <RpgSceneBanner
@@ -21,21 +22,22 @@ import { THEMES, RPG_SPRITES, RPG_PROPS } from '@data/themes';
         { src: '/brand/sprites/prop-chest.png', size: 'prop' },
       ]}
     />
+    <XmasSceneBanner compact />
 
     <div class="rpg-plaque border-b border-border pb-8">
       <h1 class="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
         Neotales brand &amp; visual system
       </h1>
       <p class="mt-3 max-w-3xl text-base text-muted-foreground">
-        Canonical assets live in <a href="https://github.com/neotales/brand" target="_blank" rel="noopener noreferrer" class="text-moss-link underline">github.com/neotales/brand</a>. The portal defaults to Amethyst Clean and supports seven zero-blur, zero-cyan themes via the header switcher, pairing each palette with a matching transparent crest and optional 8-bit RPG window chrome.
+        Canonical assets live in <a href="https://github.com/neotales/brand" target="_blank" rel="noopener noreferrer" class="text-moss-link underline">github.com/neotales/brand</a>. The portal currently defaults to <strong>Christmas</strong> (<code>xmas</code>) for the winter season and supports eight zero-blur, zero-cyan themes via the header switcher (including <strong>Amethyst Clean</strong>), pairing each palette with a matching transparent crest and optional 8-bit RPG or Christmas holiday chrome.
       </p>
     </div>
 
-    <!-- 1. Seven Themes Live Switcher Showcase -->
+    <!-- 1. Eight Themes Live Switcher Showcase -->
     <section id="themes" class="space-y-6">
       <div class="rpg-plaque">
         <h2 class="font-display text-3xl font-semibold text-foreground">
-          Seven zero-blur themes (<code class="text-2xl">data-nt-theme</code>)
+          Eight zero-blur themes (<code class="text-2xl">data-nt-theme</code>)
         </h2>
         <p class="mt-1 text-sm text-muted-foreground">
           Every theme maintains WCAG 2.1 AA+ contrast, 0px blur radii, and strictly zero cyan. Select any theme below or from the header dropdown to preview its palette, crest, and chrome live.
@@ -117,7 +119,7 @@ import { THEMES, RPG_SPRITES, RPG_PROPS } from '@data/themes';
         </p>
       </div>
 
-      <!-- Comparison Strip: Original Purple (Default), Forest, Ember, Cobalt -->
+      <!-- Comparison Strip: Original Purple, Forest (Christmas / Default), Ember, Cobalt -->
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div class="rpg-panel rounded-lg border border-border bg-card p-6">
           <div class="flex items-center justify-between border-b border-border pb-3 font-mono text-xs">
@@ -141,13 +143,13 @@ import { THEMES, RPG_SPRITES, RPG_PROPS } from '@data/themes';
             </div>
           </div>
           <p class="mt-4 text-xs text-muted-foreground">
-            The canonical violet crest serves as the default identity across <strong>Amethyst Clean</strong> and <strong>Amethyst Light</strong> alongside the unmodified source files in <code>public/brand/</code>.
+            The canonical violet crest defines <strong>Amethyst Clean</strong> and <strong>Amethyst Light</strong> alongside the unmodified source files in <code>public/brand/</code>.
           </p>
         </div>
 
         <div class="rpg-panel rounded-lg border border-border bg-card p-6">
           <div class="flex items-center justify-between border-b border-border pb-3 font-mono text-xs">
-            <span class="font-medium text-foreground">Forest green mark (Forest Dark, Light &amp; 8-Bit)</span>
+            <span class="font-medium text-foreground">Forest green mark (Forest Dark, Light, 8-Bit &amp; Christmas)</span>
             <span class="text-[#166534] dark:text-[#45D175]">#1F7D40 / #45D175 / #D4A338</span>
           </div>
           <div class="mt-4 grid grid-cols-2 gap-4">
@@ -281,6 +283,7 @@ import { THEMES, RPG_SPRITES, RPG_PROPS } from '@data/themes';
         <button
           type="button"
           data-activate-theme="fantasy-rpg"
+          data-theme-preview-btn="fantasy-rpg"
           class="shrink-0 rounded-md border border-border bg-secondary px-3.5 py-2 font-mono text-xs font-medium text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
         >
           Preview Fantasy 8-Bit theme
@@ -406,7 +409,71 @@ import { THEMES, RPG_SPRITES, RPG_PROPS } from '@data/themes';
       </div>
     </section>
 
-    <!-- 4. Palette & Hard Rules -->
+    <!-- 4. Christmas Theme Assets (public/brand/xmas/) -->
+    <section id="xmas-assets" class="space-y-6">
+      <div class="rpg-plaque flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <div>
+          <h2 class="font-display text-3xl font-semibold text-foreground">
+            Christmas theme assets (<code class="text-2xl">public/brand/xmas/</code>)
+          </h2>
+          <p class="mt-1 text-sm text-muted-foreground">
+            Zero-cyan, zero-blur winter pine holiday artwork displayed across the header, banners, and footer when <strong>Christmas</strong> (<code>xmas</code>) is active: HD-2D reindeer (<code>240×240</code> PNG), compact small Santa (<code>192×224</code> PNG), and starry pine cabin diorama (<code>1440×420</code> WebP + PNG), paired with draped C9 string lights and interactive canvas snowfall.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-activate-theme="xmas"
+          data-theme-preview-btn="xmas"
+          class="shrink-0 rounded-md border border-border bg-secondary px-3.5 py-2 font-mono text-xs font-medium text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+        >
+          Preview Christmas theme
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {XMAS_ASSETS.map((asset) => (
+          <div class="rpg-panel flex flex-col justify-between rounded-lg border border-border bg-card p-5">
+            <div>
+              <div class="flex h-44 items-center justify-center overflow-hidden rounded border border-[#2D4539] bg-[#0B1310] p-3">
+                <img
+                  src={asset.webpPath ?? asset.path}
+                  alt={asset.alt}
+                  class={
+                    asset.id === 'xmas-scene-winter-night'
+                      ? 'max-h-36 w-full object-contain'
+                      : asset.id === 'xmas-santa'
+                        ? 'h-24 w-auto object-contain'
+                        : 'h-36 w-auto object-contain'
+                  }
+                />
+              </div>
+              <div class="mt-3 flex items-center justify-between gap-2 font-mono text-[11px]">
+                <span class="font-semibold text-brass-ink">{asset.label}</span>
+                <span class="text-muted-foreground">{asset.dimensions}</span>
+              </div>
+              <div class="mt-0.5 font-mono text-[11px] text-moss-link">{asset.role}</div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted-foreground">{asset.caption}</p>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between gap-2 border-t border-border pt-2.5 font-mono text-xs">
+              <code class="truncate text-[11px] text-muted-foreground">{asset.path.split('/').pop()}</code>
+              <div class="flex shrink-0 items-center gap-2">
+                <a href={asset.path} download class="text-moss-link hover:underline">
+                  PNG
+                </a>
+                {asset.webpPath && (
+                  <a href={asset.webpPath} download class="text-brass-ink hover:underline">
+                    WebP
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 5. Palette & Hard Rules -->
     <section id="palette" class="space-y-6">
       <div class="rpg-plaque">
         <h2 class="font-display text-3xl font-semibold text-foreground">
@@ -423,7 +490,7 @@ import { THEMES, RPG_SPRITES, RPG_PROPS } from '@data/themes';
             1. Disciplined multi-theme tokens
           </h3>
           <p class="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-            The default theme is Amethyst Clean (<code>#100E14</code>) paired with Amethyst Light (<code>#F6F4FA</code>). Forest Dark, Forest Light, Ember Orange, Royal Blue, and Fantasy 8-Bit extend the token set cleanly without neon glows or gradient text.
+            The current seasonal default theme is <strong>Christmas</strong> (<code>#0B1310</code>), while <strong>Amethyst Clean</strong> (<code>#100E14</code>) and <strong>Amethyst Light</strong> (<code>#F6F4FA</code>) remain available in the switcher. Forest Dark, Forest Light, Ember Orange, Royal Blue, and Fantasy 8-Bit extend the token set cleanly without neon glows or gradient text.
           </p>
         </div>
 
@@ -469,7 +536,7 @@ import { THEMES, RPG_SPRITES, RPG_PROPS } from '@data/themes';
       </div>
     </section>
 
-    <!-- 5. Typography & Editorial Separation -->
+    <!-- 6. Typography & Editorial Separation -->
     <section id="typography" class="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <div class="rpg-panel rounded-lg border border-border bg-card p-6 space-y-4">
         <h2 class="font-display text-2xl font-semibold text-foreground">
@@ -491,7 +558,7 @@ import { THEMES, RPG_SPRITES, RPG_PROPS } from '@data/themes';
               IBM Plex Sans (400–600)
             </div>
             <p class="mt-1 text-xs text-muted-foreground">
-              Plain, direct, legible technical prose across all seven themes and viewports.
+              Plain, direct, legible technical prose across all eight themes and viewports.
             </p>
           </div>
           <div class="rounded border border-border bg-secondary p-4">
@@ -511,7 +578,7 @@ import { THEMES, RPG_SPRITES, RPG_PROPS } from '@data/themes';
           Keep the fantasy aesthetic strictly in visual artwork (crests, mascots, RPG window frames, pixel scenes, and 8-bit character sprites) while keeping product copy and technical documentation direct, concrete, and focused on what the software does.
         </p>
         <p class="text-xs leading-relaxed text-muted-foreground">
-          Full design tokens for all seven themes, zero-blur surface rules, and ready-to-run image generation prompts are documented in <code>DESIGN.md</code> at the repository root.
+          Full design tokens for all eight themes, zero-blur surface rules, and ready-to-run image generation prompts are documented in <code>DESIGN.md</code> at the repository root.
         </p>
       </div>
     </section>
@@ -523,10 +590,13 @@ import { THEMES, RPG_SPRITES, RPG_PROPS } from '@data/themes';
       function syncButtons(active) {
         for (const btn of buttons) {
           const id = btn.getAttribute('data-activate-theme');
+          const previewKind = btn.getAttribute('data-theme-preview-btn');
           const isCurrent = id === active;
           btn.setAttribute('aria-pressed', String(isCurrent));
-          if (id === 'fantasy-rpg') {
+          if (previewKind === 'fantasy-rpg') {
             btn.textContent = isCurrent ? 'Fantasy 8-Bit active' : 'Preview Fantasy 8-Bit theme';
+          } else if (previewKind === 'xmas') {
+            btn.textContent = isCurrent ? 'Christmas active' : 'Preview Christmas theme';
           } else {
             btn.textContent = isCurrent ? 'Active theme' : 'Activate theme';
           }
@@ -548,9 +618,9 @@ import { THEMES, RPG_SPRITES, RPG_PROPS } from '@data/themes';
         });
       }
 
-      syncButtons(document.documentElement.dataset.ntTheme || 'purple-clean');
+      syncButtons(document.documentElement.dataset.ntTheme || 'xmas');
       window.addEventListener('neotales-theme-change', (ev) => {
-        const active = (ev && ev.detail && ev.detail.theme) || document.documentElement.dataset.ntTheme || 'purple-clean';
+        const active = (ev && ev.detail && ev.detail.theme) || document.documentElement.dataset.ntTheme || 'xmas';
         syncButtons(active);
       });
     })();

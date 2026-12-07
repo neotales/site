@@ -4,8 +4,11 @@ import { products } from '@data/products';
 import { libraries, allPublishedCrates, allPublishedJsPackages } from '@data/libraries';
 import { getCollection } from 'astro:content';
 import { formatDate } from '@lib/utils';
-import { RPG_PROPS } from '@data/themes';
+import { RPG_PROPS, THEMES, DEFAULT_THEME_ID } from '@data/themes';
 import RpgSceneBanner from '@components/RpgSceneBanner.astro';
+import XmasSceneBanner from '@components/XmasSceneBanner.astro';
+
+const defaultTheme = THEMES.find((t) => t.id === DEFAULT_THEME_ID) ?? THEMES[0];
 
 const recentUpdates = (await getCollection('updates'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -31,6 +34,8 @@ const featuredLibraries = libraries.slice(0, 5);
       { src: '/brand/sprites/dragon.png', size: 'lg', flip: true },
     ]}
   />
+
+  <XmasSceneBanner class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8" />
 
   <!-- Asymmetric Two-Column Hero -->
   <section class="border-b border-border py-14 sm:py-20">
@@ -97,10 +102,14 @@ const featuredLibraries = libraries.slice(0, 5);
 
             <div class="py-6 flex flex-col items-center justify-center gap-4">
               <picture>
-                <source data-theme-crest-webp srcset="/brand/neotales-mark-original-transparent.png" type="image/png" />
+                <source
+                  data-theme-crest-webp
+                  srcset={defaultTheme.crestWebp ?? defaultTheme.crestPng}
+                  type={defaultTheme.crestWebp ? 'image/webp' : 'image/png'}
+                />
                 <img
                   data-theme-crest
-                  src="/brand/neotales-mark-original-transparent.png"
+                  src={defaultTheme.crestPng}
                   alt="Neotales shield crest"
                   width="256"
                   height="256"
@@ -124,6 +133,34 @@ const featuredLibraries = libraries.slice(0, 5);
                     />
                   </div>
                 ))}
+              </div>
+
+              <!-- Christmas Reindeer + Small Santa Companion Strip (visible ONLY in xmas theme) -->
+              <div
+                class="xmas-only items-end justify-center gap-3 pt-1"
+                aria-hidden="true"
+              >
+                <img
+                  src="/brand/xmas/reindeer.png"
+                  alt=""
+                  width="240"
+                  height="240"
+                  class="h-14 w-14 object-contain object-bottom"
+                />
+                <img
+                  src="/brand/xmas/santa.png"
+                  alt=""
+                  width="192"
+                  height="224"
+                  class="h-10 w-9 object-contain object-bottom"
+                />
+                <img
+                  src="/brand/xmas/reindeer.png"
+                  alt=""
+                  width="240"
+                  height="240"
+                  class="h-14 w-14 -scale-x-100 object-contain object-bottom"
+                />
               </div>
             </div>
 

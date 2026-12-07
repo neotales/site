@@ -19,7 +19,7 @@ Shipped-only flagship site, hosted library documentation portal, brand guidance,
    - **`neotales/js-lib`** (19 `@neotales/*` packages published on `JSR` and `npm`).
    - Complete searchable **Published Packages Index** linking all 64 `crates.io` crates and 19 `JSR` & `npm` packages.
 4. **Design System (`DESIGN.md` & `/brand`):**
-   - **Amethyst Clean** (default) plus **7 zero-blur themes** (**Amethyst Clean**, **Amethyst Light**, **Forest Dark**, **Forest Light**, **Ember Orange**, **Royal Blue**, and **HD-2D Fantasy 8-Bit**), self-hosted `Newsreader`, `IBM Plex Sans`, `JetBrains Mono`, and `Silkscreen` fonts, zero blurs, and strictly zero cyan.
+   - **8 zero-blur themes** led by **Christmas** (`xmas`, current seasonal default) alongside **Amethyst Clean**, **Amethyst Light**, **Forest Dark**, **Forest Light**, **Ember Orange**, **Royal Blue**, and **HD-2D Fantasy 8-Bit** (**Amethyst Clean** remains selectable in the switcher), self-hosted `Newsreader`, `IBM Plex Sans`, `JetBrains Mono`, and `Silkscreen` fonts, zero blurs, and strictly zero cyan.
 5. **Updates & Feeds (`/updates`, `/rss.xml`, `/updates/rss.xml`):**
    - Chronological log of shipped releases with direct links to GitHub tags, repositories, and registry pages.
 

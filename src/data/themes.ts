@@ -5,7 +5,8 @@ export type ThemeId =
   | 'parchment-light'
   | 'ember-forge'
   | 'cobalt-archive'
-  | 'fantasy-rpg';
+  | 'fantasy-rpg'
+  | 'xmas';
 
 export interface ThemeDefinition {
   id: ThemeId;
@@ -28,7 +29,7 @@ export interface ThemeDefinition {
 
 export const THEME_STORAGE_KEY = 'neotales-theme-v2';
 export const LEGACY_THEME_STORAGE_KEY = 'neotales-theme';
-export const DEFAULT_THEME_ID: ThemeId = 'purple-clean';
+export const DEFAULT_THEME_ID: ThemeId = 'xmas';
 
 export const THEMES: ThemeDefinition[] = [
   {
@@ -46,7 +47,7 @@ export const THEMES: ThemeDefinition[] = [
     brassHex: '#E0BE78',
     crestPng: '/brand/neotales-mark-original-transparent.png',
     crestSmallPng: '/brand/neotales-mark-original-transparent.png',
-    summary: 'Default dark amethyst palette honoring the canonical github.com/neotales/brand purple crest.',
+    summary: 'Clean dark amethyst palette honoring the canonical github.com/neotales/brand purple crest.',
   },
   {
     id: 'purple-light',
@@ -154,6 +155,24 @@ export const THEMES: ThemeDefinition[] = [
     crestWebp: '/brand/neotales-mark-forest-256.webp',
     crestSmallPng: '/brand/neotales-mark-forest-64.png',
     summary: 'HD-2D twilight valley biome (1600×900 WebP + PNG) with diagonal light shafts, warm amber lantern pools, foreground silhouette foliage, midnight-velvet 9-slice windows, 12 240×288 HD-2D character PNGs, 5 128×128 prop PNGs, and 1440×540 / 1440×420 diorama scenes.',
+  },
+  {
+    id: 'xmas',
+    label: 'Christmas',
+    mode: 'dark',
+    swatch: '#D43642',
+    canvasHex: '#0B1310',
+    cardHex: '#121D18',
+    secondaryHex: '#192922',
+    borderHex: '#2D4539',
+    primaryHex: '#B82935',
+    primaryTextHex: '#FFFDF9',
+    linkHex: '#56D47E',
+    brassHex: '#F2CE74',
+    crestPng: '/brand/neotales-mark-forest-256.png',
+    crestWebp: '/brand/neotales-mark-forest-256.webp',
+    crestSmallPng: '/brand/neotales-mark-forest-64.png',
+    summary: 'Current seasonal default: winter pine palette with draped Christmas string lights, ambient and cursor-following snow, and HD-2D reindeer, small Santa, and starry cabin diorama.',
   },
 ];
 
@@ -305,5 +324,47 @@ export const RPG_PROPS: RpgSpriteItem[] = [
     alt: 'HD-2D wooden directional signpost prop',
     path: '/brand/sprites/prop-signpost.png',
     caption: 'Twin timber directional post with forged iron brackets.',
+  },
+];
+
+export interface XmasAssetItem {
+  id: string;
+  label: string;
+  role: string;
+  alt: string;
+  path: string;
+  webpPath?: string;
+  dimensions: string;
+  caption: string;
+}
+
+export const XMAS_ASSETS: XmasAssetItem[] = [
+  {
+    id: 'xmas-reindeer',
+    label: 'Reindeer',
+    role: '240×240 HD-2D transparent PNG',
+    alt: 'HD-2D winter reindeer sprite facing three-quarters right',
+    path: '/brand/xmas/reindeer.png',
+    dimensions: '240×240',
+    caption: 'Warm chestnut winter reindeer with crimson collar and brass bell, rendered at 3/4 stance with zero cyan.',
+  },
+  {
+    id: 'xmas-santa',
+    label: 'Small Santa',
+    role: '192×224 HD-2D transparent PNG',
+    alt: 'HD-2D compact small Santa sprite in crimson winter coat',
+    path: '/brand/xmas/santa.png',
+    dimensions: '192×224',
+    caption: 'Compact small-scale Santa sprite in crimson coat, fur trim, and brass buckle, scaled to stand beside the reindeer.',
+  },
+  {
+    id: 'xmas-scene-winter-night',
+    label: 'Starry Cabin Diorama',
+    role: '1440×420 HD-2D scene (WebP + PNG)',
+    alt: 'HD-2D snowy pine cabin beneath a clear starry winter night sky',
+    path: '/brand/xmas/scene-winter-night.png',
+    webpPath: '/brand/xmas/scene-winter-night.webp',
+    dimensions: '1440×420',
+    caption: 'Panoramic snowy pine and timber cabin diorama with warm amber lantern windows and a stone foreground ledge.',
   },
 ];
